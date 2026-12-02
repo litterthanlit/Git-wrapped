@@ -11,8 +11,17 @@ import {
   formatNumber,
   formatPercent,
 } from "@/lib/format";
-import { renderFullPosterToCanvas, type FieldKind } from "@/lib/poster-engine";
-import type { CardFormat, LittTheme, WrappedData } from "@/lib/types";
+import {
+  MOOD_SURFACES,
+  renderFullPosterToCanvas,
+  type FieldKind,
+} from "@/lib/poster-engine";
+import type {
+  CardFormat,
+  PosterEdition,
+  PosterMood,
+  WrappedData,
+} from "@/lib/types";
 
 interface PlateStat {
   value: string;
@@ -23,6 +32,7 @@ interface PlateStat {
 interface PlateSpec {
   id: string;
   label: string;
+  mood: PosterMood;
   field: FieldKind;
   fieldLabel: string;
   topLeft: string;
@@ -31,6 +41,13 @@ interface PlateSpec {
   countUpValue?: number;
   stats: PlateStat[];
 }
+
+const EDITIONS: Array<{ id: PosterEdition; label: string; dot: string }> = [
+  { id: "cobalt", label: "Cobalt", dot: "#38BDF8" },
+  { id: "electric", label: "Electric", dot: "#0957FD" },
+  { id: "ember", label: "Ember", dot: "#FF5A1F" },
+  { id: "paper", label: "Paper", dot: "#F5F2EB" },
+];
 
 const REEL_DURATION_MS = 6400;
 
@@ -42,7 +59,7 @@ interface StoryDeckProps {
 export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
   const [data, setData] = useState<WrappedData>(initialData);
   const [index, setIndex] = useState(0);
-  const [theme, setTheme] = useState<LittTheme>("dark");
+  const [edition, setEdition] = useState<PosterEdition>("cobalt");
   const [playing, setPlaying] = useState(false);
   const [hoverReadout, setHoverReadout] = useState<string | null>(null);
   const [cardFormat, setCardFormat] = useState<CardFormat>("portrait");
@@ -65,16 +82,13 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
     );
     const sortedMonths = [...months].sort((a, b) => b.count - a.count);
     const runnerUpMonth = sortedMonths[1];
-    const bins2h: number[] = [];
-    for (let h = 0; h < 24; h += 2) {
-      bins2h.push((data.rhythm.byHour[h] || 0) + (data.rhythm.byHour[h + 1] || 0));
-    }
-    const peak2hCount = Math.max(0, ...bins2h);
+    const peakHourVal = Math.max(0, ...(data.rhythm.byHour || [0]));
 
     return [
       {
         id: "cover",
         label: "Overview",
+        mood: "cobalt",
         field: "horizon",
         fieldLabel: `Monthly shipping tide for ${data.year}`,
         topLeft: `@${data.user.login} · ${data.year}`,
@@ -89,8 +103,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       {
         id: "momentum",
         label: "Streak",
+        mood: "ember",
         field: "streak",
-        fieldLabel: `Chronological year calendar showing ${data.totals.activeDays} active days and ${data.totals.longestStreak.days}-day streak`,
+        fieldLabel: `Chronological year thermal matrix showing ${data.totals.activeDays} active days and ${data.totals.longestStreak.days}-day streak`,
         topLeft: "Consistency",
         headline: formatNumber(data.totals.contributions),
         countUpValue: data.totals.contributions,
@@ -114,6 +129,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       {
         id: "cadence",
         label: "Peak",
+        mood: "electric",
         field: "months",
         fieldLabel: `Twelve monthly pillars peaking in ${data.calendar.peakMonth.month}`,
         topLeft: "Monthly momentum",
@@ -127,7 +143,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           },
           {
             value: runnerUpMonth ? formatNumber(runnerUpMonth.count) : "—",
-            label: runnerUpMonth ? `Runner-up (${runnerUpMonth.month.slice(0, 3)})` : "Runner-up",
+            label: runnerUpMonth
+              ? `Runner-up (${runnerUpMonth.month.slice(0, 3)})`
+              : "Runner-up",
           },
           {
             value: formatNumber(avgMonth),
@@ -138,8 +156,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       {
         id: "repos",
         label: "Home",
+        mood: "paper",
         field: "repos",
-        fieldLabel: `Top five repositories and language breakdown led by ${topRepo?.name ?? "your top repo"}`,
+        fieldLabel: `Top five color-coded repositories and language stack led by ${topRepo?.name ?? "your top repo"}`,
         topLeft: "Top repositories",
         headline: topRepo ? topRepo.name : `@${data.user.login}`,
         line: topRepo
@@ -156,7 +175,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             label: topLang ? topLang.name : "Primary stack",
           },
           {
-            value: data.totals.linesAdded ? `+${formatCompact(data.totals.linesAdded)}` : formatNumber(data.totals.commits),
+            value: data.totals.linesAdded
+              ? `+${formatCompact(data.totals.linesAdded)}`
+              : formatNumber(data.totals.commits),
             label: data.totals.linesAdded ? "Lines added" : "Public commits",
           },
         ],
@@ -164,8 +185,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       {
         id: "clock",
         label: "Rhythm",
+        mood: "dusk",
         field: "hours",
-        fieldLabel: `24-hour shipping rhythm peaking ${data.rhythm.peakWindowLabel}`,
+        fieldLabel: `24-hour radial dusk clock peaking ${data.rhythm.peakWindowLabel}`,
         topLeft: `Shipping clock · ${data.rhythm.timezone}`,
         headline:
           data.rhythm.sampleSize > 0
@@ -177,8 +199,8 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             : `${data.rhythm.peakWeekday}s carried your strongest shipping rhythm across the year.`,
         stats: [
           {
-            value: peak2hCount > 0 ? `${formatNumber(peak2hCount)} commits` : data.rhythm.peakWeekday,
-            label: "Peak 2h block",
+            value: peakHourVal > 0 ? `${formatNumber(peakHourVal)} / hr` : data.rhythm.peakWeekday,
+            label: "Peak hour",
             accent: true,
           },
           {
@@ -194,6 +216,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       {
         id: "poster",
         label: "Poster",
+        mood: edition,
         field: "horizon",
         fieldLabel: `Printable 2026 summary poster for @${data.user.login}`,
         topLeft: `@${data.user.login} · Git Wrapped ${data.year}`,
@@ -207,7 +230,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
         ],
       },
     ];
-  }, [data]);
+  }, [data, edition]);
 
   const stopReel = useCallback(() => setPlaying(false), []);
 
@@ -238,9 +261,14 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
     setPlaying(true);
   }, [index, plates.length]);
 
+  const plate = plates[index];
+  const isFinal = index === plates.length - 1;
+  const activeMood: PosterMood = isFinal ? edition : plate.mood;
+  const surf = MOOD_SURFACES[activeMood];
+
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+    document.documentElement.setAttribute("data-theme", surf.isLight ? "light" : "dark");
+  }, [surf.isLight]);
 
   useEffect(() => {
     if (!playing || skillSheetOpen) return;
@@ -293,9 +321,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
   const handleDownloadPoster = () => {
     const canvas = exportCanvasRef.current;
     if (!canvas) return;
-    renderFullPosterToCanvas(canvas, data, theme, cardFormat);
+    renderFullPosterToCanvas(canvas, data, edition, cardFormat);
     const a = document.createElement("a");
-    a.download = `git-wrapped-${data.year}-${data.user.login}-${theme}-${cardFormat}.png`;
+    a.download = `git-wrapped-${data.year}-${data.user.login}-${edition}-${cardFormat}.png`;
     a.href = canvas.toDataURL("image/png");
     a.click();
     setDownloaded(true);
@@ -329,11 +357,15 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
     }
   };
 
-  const plate = plates[index];
-  const isFinal = index === plates.length - 1;
-
   return (
-    <div className="min-h-dvh flex flex-col items-center justify-between px-4 sm:px-6 py-4 sm:py-5">
+    <div
+      className="min-h-dvh flex flex-col items-center justify-between px-4 sm:px-6 py-4 sm:py-5 transition-colors duration-500"
+      style={{
+        backgroundColor: surf.pageBg,
+        backgroundImage: surf.pageGlow,
+        color: surf.fg,
+      }}
+    >
       {/* Minimal Top Bar */}
       <header className="w-full max-w-[560px] flex items-center justify-between gap-3">
         <button
@@ -342,30 +374,64 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           onClick={() => goTo(0)}
           className="inline-flex items-baseline gap-2 text-left cursor-pointer"
         >
-          <span className="text-sm font-medium tracking-[-0.02em] text-[var(--fg)]">
+          <span
+            className="text-sm font-semibold tracking-[-0.02em]"
+            style={{ color: surf.fg }}
+          >
             Git Wrapped
           </span>
-          <span className="font-tabular text-xs text-[var(--fg-muted)]">
+          <span className="font-tabular text-xs" style={{ color: surf.subtle }}>
             {data.year}
           </span>
         </button>
 
         <div className="flex items-center gap-1.5">
-          <button
-            id="btn-theme-toggle"
-            type="button"
-            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-2.5 py-1 font-tabular text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-          >
-            {theme === "dark" ? "Light" : "Dark"}
-          </button>
+          {isFinal && (
+            <div
+              role="group"
+              aria-label="Poster colorway"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 mr-0.5"
+              style={{
+                backgroundColor: surf.chromeBg,
+                borderColor: surf.chromeBorder,
+              }}
+            >
+              {EDITIONS.map((ed) => {
+                const active = edition === ed.id;
+                return (
+                  <button
+                    key={ed.id}
+                    id={`btn-edition-${ed.id}`}
+                    type="button"
+                    title={`${ed.label} edition`}
+                    aria-label={`${ed.label} edition`}
+                    aria-pressed={active}
+                    onClick={() => setEdition(ed.id)}
+                    className="w-3.5 h-3.5 rounded-full transition-transform cursor-pointer"
+                    style={{
+                      backgroundColor: ed.dot,
+                      transform: active ? "scale(1.18)" : "scale(0.92)",
+                      boxShadow: active
+                        ? `0 0 0 2px ${surf.pageBg}, 0 0 0 3.5px ${surf.fg}`
+                        : "inset 0 0 0 1px rgba(0,0,0,0.25)",
+                    }}
+                  />
+                );
+              })}
+            </div>
+          )}
 
           <button
             id="btn-reel-toggle"
             type="button"
             onClick={() => (playing ? stopReel() : startReel())}
             aria-pressed={playing}
-            className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-2.5 py-1 font-tabular text-xs text-[var(--fg)] hover:border-[var(--line-strong)] transition-colors cursor-pointer"
+            className="rounded-[4px] border px-2.5 py-1 font-tabular text-xs transition-opacity hover:opacity-85 cursor-pointer"
+            style={{
+              backgroundColor: surf.chromeBg,
+              borderColor: surf.chromeBorder,
+              color: surf.chromeText,
+            }}
           >
             {playing ? "Pause" : "Play"}
           </button>
@@ -377,16 +443,21 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               stopReel();
               setSkillSheetOpen(true);
             }}
-            className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-2.5 py-1 font-tabular text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+            className="rounded-[4px] border px-2.5 py-1 font-tabular text-xs transition-opacity hover:opacity-85 cursor-pointer"
+            style={{
+              backgroundColor: surf.chromeBg,
+              borderColor: surf.chromeBorder,
+              color: surf.subtle,
+            }}
           >
             Skill
           </button>
         </div>
       </header>
 
-      {/* Single Calm Poster Surface */}
+      {/* Single Collectible Poster Surface */}
       <main className="w-full max-w-[560px] my-auto py-3 flex flex-col">
-        {/* 6-segment quiet rail */}
+        {/* 6-segment atmospheric rail */}
         <nav
           aria-label="Story chapters"
           className="grid grid-cols-6 gap-1.5 mb-2.5"
@@ -404,7 +475,10 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
                 aria-current={isCurrent ? "step" : undefined}
                 className="py-1.5 -my-1 cursor-pointer"
               >
-                <span className="block h-[2px] w-full rounded-full bg-[var(--line)] overflow-hidden">
+                <span
+                  className="block h-[2.5px] w-full rounded-full overflow-hidden"
+                  style={{ backgroundColor: surf.chromeBorder }}
+                >
                   <span
                     key={isCurrent && playing ? `reel-${i}` : `step-${i}`}
                     className={`block h-full w-full origin-left ${
@@ -413,16 +487,14 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
                         : "transition-transform duration-300"
                     }`}
                     style={{
-                      backgroundColor: isCurrent
-                        ? "var(--accent)"
-                        : "var(--fg)",
+                      backgroundColor: isCurrent ? surf.accentText : surf.fg,
                       transform:
                         isCurrent && playing
                           ? undefined
                           : isPast || isCurrent
                             ? "scaleX(1)"
                             : "scaleX(0)",
-                      opacity: isCurrent ? 1 : isPast ? 0.4 : 0,
+                      opacity: isCurrent ? 1 : isPast ? 0.45 : 0,
                     }}
                   />
                 </span>
@@ -431,40 +503,51 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           })}
         </nav>
 
-        {/* THE POSTER — clear data centerpiece + generous readable copy + quiet stat ledger */}
+        {/* THE POSTER — Distinct curated color world & kinetic visualization per chapter */}
         <section
           aria-roledescription="slide"
           aria-label={`0${index + 1} of 0${plates.length}: ${plate.label}`}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onWheel={playing ? stopReel : undefined}
-          className="relative overflow-hidden rounded-[8px] border border-[var(--line)] bg-[var(--surface-1)] text-[var(--fg)] min-h-[550px] sm:min-h-0 sm:aspect-[4/5] w-full flex flex-col justify-between p-5 sm:p-7 transition-colors duration-250"
-          style={{ boxShadow: "var(--poster-shadow)" }}
+          className="relative overflow-hidden rounded-[10px] border min-h-[550px] sm:min-h-0 sm:aspect-[4/5] w-full flex flex-col justify-between p-5 sm:p-7 transition-all duration-500"
+          style={{
+            backgroundColor: surf.posterBg,
+            backgroundImage: surf.posterGrad,
+            borderColor: surf.posterBorder,
+            color: surf.fg,
+            boxShadow: surf.shadow,
+          }}
         >
-          {/* Single quiet top line */}
+          {/* Top header */}
           <div
             key={`head-${plate.id}`}
             className="flex items-baseline justify-between gap-4 anim-arrive"
           >
-            <span className="font-tabular text-xs font-medium text-[var(--fg-muted)] truncate">
+            <span
+              className="font-tabular text-xs font-medium truncate"
+              style={{ color: surf.muted }}
+            >
               {plate.topLeft}
             </span>
             <span
-              className={`font-tabular text-xs shrink-0 transition-colors ${
-                hoverReadout ? "text-[var(--fg)] font-medium" : "text-[var(--fg-subtle)]"
-              }`}
+              className="font-tabular text-xs shrink-0 transition-colors"
+              style={{
+                color: hoverReadout ? surf.fg : surf.subtle,
+                fontWeight: hoverReadout ? 600 : 400,
+              }}
             >
               {hoverReadout ?? `0${index + 1} / 0${plates.length}`}
             </span>
           </div>
 
-          {/* Centerpiece: Living 12x8 block visualization */}
-          <div className="flex-1 my-4 sm:my-5 min-h-[210px] flex items-center justify-center">
+          {/* Centerpiece: Expressive per-chapter visualization */}
+          <div className="flex-1 my-4 sm:my-5 min-h-[215px] flex items-center justify-center">
             <SculptureCanvas
-              key={`field-${plate.id}-${data.user.login}`}
+              key={`field-${plate.id}-${activeMood}-${data.user.login}`}
               kind={plate.field}
               data={data}
-              theme={theme}
+              theme={activeMood}
               ariaLabel={plate.fieldLabel}
               onHoverChange={setHoverReadout}
             />
@@ -473,8 +556,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           {/* Readable Headline + Generous Description + Scannable Metric Strip */}
           <div key={`foot-${plate.id}`} className="pt-1">
             <h1
-              className="font-display text-[var(--fg)] anim-arrive break-words"
+              className="font-display anim-arrive break-words"
               style={{
+                color: surf.fg,
                 fontSize:
                   plate.headline.length > 14
                     ? "clamp(1.85rem, 5.4vw, 2.75rem)"
@@ -488,24 +572,30 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               )}
             </h1>
 
-            <p className="mt-2.5 text-[15px] sm:text-[16.5px] leading-[1.45] tracking-[-0.012em] text-[var(--fg-muted)] max-w-[42ch] anim-arrive-delay">
+            <p
+              className="mt-2.5 text-[15px] sm:text-[16.5px] leading-[1.45] tracking-[-0.012em] max-w-[42ch] anim-arrive-delay"
+              style={{ color: surf.muted }}
+            >
               {plate.line}
             </p>
 
             <dl
-              className={`mt-4 pt-3.5 border-t border-[var(--line)] grid gap-3 anim-arrive-delay ${
+              className={`mt-4 pt-3.5 border-t grid gap-3 anim-arrive-delay ${
                 plate.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
               }`}
+              style={{ borderColor: surf.posterBorder }}
             >
               {plate.stats.map((st) => (
                 <div key={st.label} className="min-w-0">
-                  <dt className="font-tabular text-[11px] text-[var(--fg-subtle)] truncate">
+                  <dt
+                    className="font-tabular text-[11px] truncate"
+                    style={{ color: surf.subtle }}
+                  >
                     {st.label}
                   </dt>
                   <dd
-                    className={`mt-0.5 font-tabular text-[14px] sm:text-[15.5px] font-semibold tracking-[-0.02em] truncate ${
-                      st.accent ? "text-[var(--accent)]" : "text-[var(--fg)]"
-                    }`}
+                    className="mt-0.5 font-tabular text-[14px] sm:text-[15.5px] font-semibold tracking-[-0.02em] truncate"
+                    style={{ color: st.accent ? surf.accentText : surf.fg }}
                   >
                     {st.value}
                   </dd>
@@ -527,7 +617,12 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           type="button"
           onClick={goPrev}
           disabled={index === 0}
-          className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-3 py-1.5 font-tabular text-xs text-[var(--fg)] hover:border-[var(--line-strong)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-tabular text-xs transition-opacity hover:opacity-85 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+          style={{
+            backgroundColor: surf.chromeBg,
+            borderColor: surf.chromeBorder,
+            color: surf.chromeText,
+          }}
         >
           <span aria-hidden="true">&larr;</span>
           <span>Prev</span>
@@ -541,7 +636,12 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               onClick={() =>
                 setCardFormat((f) => (f === "portrait" ? "landscape" : "portrait"))
               }
-              className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-2.5 py-1.5 font-tabular text-xs text-[var(--fg-muted)] hover:text-[var(--fg)] cursor-pointer"
+              className="rounded-[4px] border px-2.5 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+              style={{
+                backgroundColor: surf.chromeBg,
+                borderColor: surf.chromeBorder,
+                color: surf.muted,
+              }}
             >
               {cardFormat === "portrait" ? "4:5" : "16:9"}
             </button>
@@ -549,7 +649,11 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               id="btn-download-png"
               type="button"
               onClick={handleDownloadPoster}
-              className="rounded-[4px] bg-[var(--accent)] text-[var(--accent-fg)] px-3.5 py-1.5 font-tabular text-xs font-medium hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+              className="rounded-[4px] px-3.5 py-1.5 font-tabular text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+              style={{
+                backgroundColor: surf.primaryBtnBg,
+                color: surf.primaryBtnText,
+              }}
             >
               {downloaded ? "Saved PNG" : "Download PNG"}
             </button>
@@ -557,13 +661,18 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               id="btn-copy-recap"
               type="button"
               onClick={handleCopyRecap}
-              className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-3 py-1.5 font-tabular text-xs text-[var(--fg)] hover:border-[var(--line-strong)] cursor-pointer"
+              className="rounded-[4px] border px-3 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+              style={{
+                backgroundColor: surf.chromeBg,
+                borderColor: surf.chromeBorder,
+                color: surf.chromeText,
+              }}
             >
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
         ) : (
-          <span className="font-tabular text-xs text-[var(--fg-subtle)]">
+          <span className="font-tabular text-xs" style={{ color: surf.subtle }}>
             {plate.label}
           </span>
         )}
@@ -573,7 +682,12 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             id="btn-restart-slide"
             type="button"
             onClick={() => goTo(0)}
-            className="rounded-[4px] border border-[var(--line)] bg-[var(--surface-1)] px-3 py-1.5 font-tabular text-xs text-[var(--fg)] hover:border-[var(--line-strong)] cursor-pointer"
+            className="rounded-[4px] border px-3 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+            style={{
+              backgroundColor: surf.chromeBg,
+              borderColor: surf.chromeBorder,
+              color: surf.chromeText,
+            }}
           >
             Replay
           </button>
@@ -582,7 +696,11 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             id="btn-next-slide"
             type="button"
             onClick={goNext}
-            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--fg)] text-[var(--canvas)] px-3.5 py-1.5 font-tabular text-xs font-medium hover:opacity-90 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 font-tabular text-xs font-semibold hover:opacity-90 cursor-pointer"
+            style={{
+              backgroundColor: surf.primaryBtnBg,
+              color: surf.primaryBtnText,
+            }}
           >
             <span>Next</span>
             <span aria-hidden="true">&rarr;</span>
@@ -598,14 +716,14 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
         hasLocalArchive={Boolean(localArchive)}
         isShowingDemo={data.source === "demo"}
         onLoadData={(loaded) => {
-          setPlaying(false);
           setData(loaded);
           setIndex(0);
+          setSkillSheetOpen(false);
         }}
         onSwitchSource={(useDemo) => {
-          setPlaying(false);
           setData(useDemo ? DEMO_WRAPPED : (localArchive ?? DEMO_WRAPPED));
           setIndex(0);
+          setSkillSheetOpen(false);
         }}
       />
     </div>

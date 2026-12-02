@@ -92,5 +92,7 @@ export interface WrappedData {
   };
 }
 
-export type LittTheme = "dark" | "light";
+export type PosterMood = "cobalt" | "ember" | "electric" | "paper" | "dusk";
+export type PosterEdition = "cobalt" | "electric" | "ember" | "paper";
+export type LittTheme = PosterMood;
 export type CardFormat = "portrait" | "landscape";
