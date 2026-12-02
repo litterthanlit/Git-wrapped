@@ -285,7 +285,7 @@ function buildHtml(data) {
         id: "clock", label: "Rhythm", mood: "dusk", field: "hours",
         topLeft: \`Shipping clock · \${DATA.rhythm.timezone}\`,
         headline: DATA.rhythm.sampleSize > 0 ? DATA.rhythm.peakWindowLabel.replace(" – ", "–") : DATA.rhythm.peakWeekday,
-        line: DATA.rhythm.sampleSize > 0 ? \`Your sharpest output landed as afternoon turned to evening, peaking on \${DATA.rhythm.peakWeekday}s.\` : \`\${DATA.rhythm.peakWeekday}s carried your strongest shipping rhythm.\`,
+        line: DATA.rhythm.sampleSize > 0 ? \`Your sharpest output landed \${DATA.rhythm.peakHour >= 5 && DATA.rhythm.peakHour < 12 ? "in the morning block" : DATA.rhythm.peakHour >= 12 && DATA.rhythm.peakHour < 17 ? "through the midday push" : DATA.rhythm.peakHour >= 17 && DATA.rhythm.peakHour < 22 ? "as afternoon turned to evening" : "after dark in late-night sprints"}, peaking on \${DATA.rhythm.peakWeekday}s.\` : \`\${DATA.rhythm.peakWeekday}s carried your strongest shipping rhythm.\`,
         stats: [
           { value: PEAK_HR_VAL > 0 ? \`\${fmtNum(PEAK_HR_VAL)} / hr\` : DATA.rhythm.peakWeekday, label: "Peak hour", accent: true },
           { value: \`\${DATA.rhythm.peakWeekday}s\`, label: "Strongest day" },
@@ -511,11 +511,11 @@ function buildHtml(data) {
         const startY = rect.y + Math.max(labelHead, (availH - totalH) * 0.5 + labelHead);
 
         const repoPals = [
-          { stops: [[96,165,250],[9,87,253],[6,56,178]], hex: "#0957FD" },
-          { stops: [[196,181,253],[124,58,237],[91,33,182]], hex: "#6D28D9" },
-          { stops: [[125,211,252],[14,165,233],[3,105,161]], hex: "#0284C7" },
-          { stops: [[253,164,175],[244,63,94],[190,18,60]], hex: "#E11D48" },
-          { stops: [[161,161,170],[63,63,70],[24,24,27]], hex: "#3F3F46" }
+          { stops: [[59,130,246],[9,87,253],[6,56,178]], hex: "#0957FD" },
+          { stops: [[63,63,70],[24,24,27],[9,9,11]], hex: "#09090B" },
+          { stops: [[113,113,122],[82,82,91],[63,63,70]], hex: "#3F3F46" },
+          { stops: [[161,161,170],[113,113,122],[82,82,91]], hex: "#52525B" },
+          { stops: [[212,212,216],[161,161,170],[113,113,122]], hex: "#71717A" }
         ];
         const hRow = ptr && ptr.y >= startY - labelHead && ptr.y <= startY + totalH ? Math.max(0, Math.min(repos.length - 1, Math.floor((ptr.y - startY + rowGap * 0.5) / (rowTileH + rowGap)))) : -1;
 
@@ -536,13 +536,13 @@ function buildHtml(data) {
         if (langs.length) {
           const barY = rect.y + rect.h - 30, barH = 8, segGap = 4, tot = langs.reduce((s, l) => s + l.share, 0) || 1;
           const bEn = easeOut((enterSec - 0.24) / 0.5); let bx = rect.x;
-          const lCols = ["#0957FD", "#7C3AED", "#F43F5E"];
+          const lCols = ["#0957FD", "#18181B", "#A1A1AA"];
           langs.forEach((l, idx) => {
             const segW = Math.max(10, (rect.w - segGap * (langs.length - 1)) * (l.share / tot) * bEn);
-            ctx.fillStyle = lCols[idx] || "#3F3F46";
+            ctx.fillStyle = lCols[idx] || "#71717A";
             ctx.beginPath(); ctx.roundRect(bx, barY, segW, barH, 4); ctx.fill(); bx += segW + segGap;
           });
-          drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#3F3F46", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
+          drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#71717A", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
         }
       } else if (kind === "hours") {
         // HORIZONTAL 24-HOUR TIMELINE TRACK CARDS
@@ -550,7 +550,10 @@ function buildHtml(data) {
         const sumRange = (sH, eH) => { let s = 0; for (let h = sH; h < eH; h++) s += byH[((h % 24) + 24) % 24] || 0; return s; };
         let pkStart = 17, pkSum = -1;
         for (let h = 0; h < 24; h++) { const s = sumRange(h, h + 3); if (s > pkSum) { pkSum = s; pkStart = h; } }
-        const pkEnd = pkStart + 3, lateSum = sumRange(0, 4), midSum = sumRange(9, 15);
+        const pkEnd = pkStart + 3, lateSum = sumRange(0, 4), midSum = sumRange(9, 15), eveSum = sumRange(17, 21);
+        const peakBand = pkStart >= 6 && pkStart <= 15 ? "mid" : pkStart >= 16 && pkStart <= 21 ? "eve" : "late";
+        const peakLabel = DATA.rhythm.peakWindowLabel.replace(" – ", "–");
+        const activeTickH = peakBand === "mid" ? 12 : peakBand === "eve" ? 18 : 0;
 
         const rulerH = 22, bottomPad = 10, availH = Math.max(170, rect.h - rulerH - bottomPad);
         const trackStep = availH / 3, railH = Math.max(9, Math.min(13, rect.h * 0.036));
@@ -568,15 +571,21 @@ function buildHtml(data) {
           const tx = xForH(tk.h);
           ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(tx, rect.y + rulerH); ctx.lineTo(tx, rect.y + rect.h - bottomPad); ctx.stroke();
-          ctx.textAlign = tk.a; ctx.fillStyle = tk.h === 18 ? "#38BDF8" : surf.subtle;
+          ctx.textAlign = tk.a; ctx.fillStyle = tk.h === activeTickH ? "#38BDF8" : surf.subtle;
           ctx.fillText(tk.l, tx, rect.y + 8);
         });
         ctx.restore();
 
         const tracks = [
-          { start: 9, end: 15, caption: \`9a–3p · \${fmtNum(midSum)} commits\`, title: "Day flow", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle },
-          { start: 0.4, end: 6.2, caption: \`12a–4a · \${fmtNum(lateSum)} commits\`, title: "Late night", bg: "#18181C", fg: "#F4F4F5", border: "rgba(255,255,255,0.14)", capCol: surf.subtle },
-          { start: Math.min(16.2, pkStart), end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: DATA.rhythm.peakWindowLabel.replace(" – ", "–"), bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+          peakBand === "mid"
+            ? { start: Math.max(7.6, Math.min(10.5, pkStart - 0.5)), end: Math.min(16.2, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            : { start: 9, end: 15, caption: \`9a–3p · \${fmtNum(midSum)} commits\`, title: "Day flow", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle },
+          peakBand === "late"
+            ? { start: 0.4, end: 7.2, caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            : { start: 0.4, end: 6.2, caption: \`12a–4a · \${fmtNum(lateSum)} commits\`, title: "Late night", bg: "#18181C", fg: "#F4F4F5", border: "rgba(255,255,255,0.14)", capCol: surf.subtle },
+          peakBand === "eve"
+            ? { start: Math.min(16.2, pkStart), end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            : { start: 16.4, end: 23.2, caption: \`5p–9p · \${fmtNum(eveSum)} commits\`, title: "Evening", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle }
         ];
 
         tracks.forEach((tr, idx) => {

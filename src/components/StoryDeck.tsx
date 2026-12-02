@@ -187,7 +187,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
         label: "Rhythm",
         mood: "dusk",
         field: "hours",
-        fieldLabel: `24-hour radial dusk clock peaking ${data.rhythm.peakWindowLabel}`,
+        fieldLabel: `Horizontal 24-hour timeline tracks peaking ${data.rhythm.peakWindowLabel}`,
         topLeft: `Shipping clock · ${data.rhythm.timezone}`,
         headline:
           data.rhythm.sampleSize > 0
@@ -195,7 +195,15 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             : data.rhythm.peakWeekday,
         line:
           data.rhythm.sampleSize > 0
-            ? `Your sharpest output landed as afternoon turned to evening, peaking on ${data.rhythm.peakWeekday}s.`
+            ? `Your sharpest output landed ${
+                data.rhythm.peakHour >= 5 && data.rhythm.peakHour < 12
+                  ? "in the morning block"
+                  : data.rhythm.peakHour >= 12 && data.rhythm.peakHour < 17
+                    ? "through the midday push"
+                    : data.rhythm.peakHour >= 17 && data.rhythm.peakHour < 22
+                      ? "as afternoon turned to evening"
+                      : "after dark in late-night sprints"
+              }, peaking on ${data.rhythm.peakWeekday}s.`
             : `${data.rhythm.peakWeekday}s carried your strongest shipping rhythm across the year.`,
         stats: [
           {

@@ -794,11 +794,11 @@ export function drawLittField(
       stops: Array<[number, number, number]>;
       labelHex: string;
     }> = [
-      { stops: [[96, 165, 250], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // Electric Cobalt
-      { stops: [[196, 181, 253], [124, 58, 237], [91, 33, 182]], labelHex: "#6D28D9" }, // Electric Violet
-      { stops: [[125, 211, 252], [14, 165, 233], [3, 105, 161]], labelHex: "#0284C7" }, // Cyan Sky
-      { stops: [[253, 164, 175], [244, 63, 94], [190, 18, 60]], labelHex: "#E11D48" }, // Hot Rose Coral
-      { stops: [[161, 161, 170], [63, 63, 70], [24, 24, 27]], labelHex: "#3F3F46" }, // Ink Zinc
+      { stops: [[59, 130, 246], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // #1 Electric Cobalt
+      { stops: [[63, 63, 70], [24, 24, 27], [9, 9, 11]], labelHex: "#09090B" }, // #2 Carbon Ink
+      { stops: [[113, 113, 122], [82, 82, 91], [63, 63, 70]], labelHex: "#3F3F46" }, // #3 Slate Zinc
+      { stops: [[161, 161, 170], [113, 113, 122], [82, 82, 91]], labelHex: "#52525B" }, // #4 Cool Graphite
+      { stops: [[212, 212, 216], [161, 161, 170], [113, 113, 122]], labelHex: "#71717A" }, // #5 Mist Zinc
     ];
 
     const hRow =
@@ -859,14 +859,14 @@ export function drawLittField(
       const totalShare = langs.reduce((s, l) => s + l.share, 0) || 1;
       const barEnter = easeOutCubic((enterSec - 0.24) / 0.5);
       let bx = rect.x;
-      const langColors = ["#0957FD", "#7C3AED", "#F43F5E"];
+      const langColors = ["#0957FD", "#18181B", "#A1A1AA"];
 
       langs.forEach((lang, idx) => {
         const segW = Math.max(
           10,
           (rect.w - segGap * (langs.length - 1)) * (lang.share / totalShare) * barEnter
         );
-        ctx.fillStyle = langColors[idx] ?? "#3F3F46";
+        ctx.fillStyle = langColors[idx] ?? "#71717A";
         ctx.beginPath();
         ctx.roundRect(bx, barY, segW, barH, 4);
         ctx.fill();
@@ -878,7 +878,7 @@ export function drawLittField(
         rect.x,
         barY + 21,
         langs.map((l, idx) => ({
-          color: langColors[idx] ?? "#3F3F46",
+          color: langColors[idx] ?? "#71717A",
           label: `${l.name} ${formatPercent(l.share)}`,
         })),
         surf.muted,
@@ -909,6 +909,11 @@ export function drawLittField(
     const pkEnd = pkStart + 3;
     const lateSum = sumRange(0, 4);
     const midSum = sumRange(9, 15);
+    const eveSum = sumRange(17, 21);
+    const peakBand: "mid" | "late" | "eve" =
+      pkStart >= 6 && pkStart <= 15 ? "mid" : pkStart >= 16 && pkStart <= 21 ? "eve" : "late";
+    const peakLabel = data.rhythm.peakWindowLabel.replace(" – ", "–");
+    const activeTickHour = peakBand === "mid" ? 12 : peakBand === "eve" ? 18 : 0;
 
     const rulerH = 22;
     const bottomPad = 10;
@@ -951,8 +956,7 @@ export function drawLittField(
       ctx.stroke();
 
       ctx.textAlign = tk.align;
-      ctx.fillStyle =
-        tk.h === 18 ? "#38BDF8" : surf.subtle;
+      ctx.fillStyle = tk.h === activeTickHour ? "#38BDF8" : surf.subtle;
       ctx.fillText(tk.label, tx, rect.y + 8);
     }
     ctx.restore();
@@ -970,38 +974,75 @@ export function drawLittField(
       glow?: string;
       isPeak?: boolean;
     }> = [
-      {
-        start: 9,
-        end: 15,
-        caption: `9a–3p · ${formatNumber(midSum)} commits`,
-        title: "Day flow",
-        bg: "#FAFAFA",
-        fg: "#09090B",
-        border: "rgba(255, 255, 255, 0.9)",
-        captionColor: surf.subtle,
-      },
-      {
-        start: 0.4,
-        end: 6.2,
-        caption: `12a–4a · ${formatNumber(lateSum)} commits`,
-        title: "Late night",
-        bg: "#18181C",
-        fg: "#F4F4F5",
-        border: "rgba(255, 255, 255, 0.14)",
-        captionColor: surf.subtle,
-      },
-      {
-        start: Math.min(16.2, pkStart),
-        end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)),
-        caption: `${formatHourShort(pkStart)}–${formatHourShort(pkEnd)} · ${formatNumber(pkSum)} commits · Peak`,
-        title: data.rhythm.peakWindowLabel.replace(" – ", "–"),
-        bg: "#0957FD",
-        fg: "#FFFFFF",
-        border: "rgba(96, 165, 250, 0.55)",
-        captionColor: "#38BDF8",
-        glow: "rgba(9, 87, 253, 0.48)",
-        isPeak: true,
-      },
+      peakBand === "mid"
+        ? {
+            start: Math.max(7.6, Math.min(10.5, pkStart - 0.5)),
+            end: Math.min(16.2, Math.max(pkEnd + 3.2, pkStart + 6.4)),
+            caption: `${formatHourShort(pkStart)}–${formatHourShort(pkEnd)} · ${formatNumber(pkSum)} commits · Peak`,
+            title: peakLabel,
+            bg: "#0957FD",
+            fg: "#FFFFFF",
+            border: "rgba(96, 165, 250, 0.55)",
+            captionColor: "#38BDF8",
+            glow: "rgba(9, 87, 253, 0.48)",
+            isPeak: true,
+          }
+        : {
+            start: 9,
+            end: 15,
+            caption: `9a–3p · ${formatNumber(midSum)} commits`,
+            title: "Day flow",
+            bg: "#FAFAFA",
+            fg: "#09090B",
+            border: "rgba(255, 255, 255, 0.9)",
+            captionColor: surf.subtle,
+          },
+      peakBand === "late"
+        ? {
+            start: 0.4,
+            end: 7.2,
+            caption: `${formatHourShort(pkStart)}–${formatHourShort(pkEnd)} · ${formatNumber(pkSum)} commits · Peak`,
+            title: peakLabel,
+            bg: "#0957FD",
+            fg: "#FFFFFF",
+            border: "rgba(96, 165, 250, 0.55)",
+            captionColor: "#38BDF8",
+            glow: "rgba(9, 87, 253, 0.48)",
+            isPeak: true,
+          }
+        : {
+            start: 0.4,
+            end: 6.2,
+            caption: `12a–4a · ${formatNumber(lateSum)} commits`,
+            title: "Late night",
+            bg: "#18181C",
+            fg: "#F4F4F5",
+            border: "rgba(255, 255, 255, 0.14)",
+            captionColor: surf.subtle,
+          },
+      peakBand === "eve"
+        ? {
+            start: Math.min(16.2, pkStart),
+            end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)),
+            caption: `${formatHourShort(pkStart)}–${formatHourShort(pkEnd)} · ${formatNumber(pkSum)} commits · Peak`,
+            title: peakLabel,
+            bg: "#0957FD",
+            fg: "#FFFFFF",
+            border: "rgba(96, 165, 250, 0.55)",
+            captionColor: "#38BDF8",
+            glow: "rgba(9, 87, 253, 0.48)",
+            isPeak: true,
+          }
+        : {
+            start: 16.4,
+            end: 23.2,
+            caption: `5p–9p · ${formatNumber(eveSum)} commits`,
+            title: "Evening",
+            bg: "#FAFAFA",
+            fg: "#09090B",
+            border: "rgba(255, 255, 255, 0.9)",
+            captionColor: surf.subtle,
+          },
     ];
 
     tracks.forEach((tr, idx) => {
