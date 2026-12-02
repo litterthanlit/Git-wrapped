@@ -357,6 +357,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
     }
   };
 
+  const isStory = isFinal && cardFormat === "story";
   const isWide = isFinal && cardFormat === "landscape";
   const shellWidth = isWide ? "max-w-[920px]" : "max-w-[560px]";
 
@@ -467,7 +468,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
         {/* 6-segment atmospheric rail */}
         <nav
           aria-label="Story chapters"
-          className="grid grid-cols-6 gap-1.5 mb-2.5"
+          className={`grid grid-cols-6 gap-1.5 mb-2.5 w-full mx-auto transition-[max-width] duration-400 ${
+            isStory ? "max-w-[395px]" : ""
+          }`}
         >
           {plates.map((p, i) => {
             const isPast = i < index;
@@ -510,17 +513,19 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           })}
         </nav>
 
-        {/* THE POSTER — supports live 4:5 Portrait AND true 16:9 Widescreen on Plate 6 */}
+        {/* THE POSTER — supports live 9:16 Mobile, 4:5 Portrait, and 16:9 Widescreen on Plate 6 */}
         <section
           aria-roledescription="slide"
           aria-label={`0${index + 1} of 0${plates.length}: ${plate.label}`}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onWheel={playing ? stopReel : undefined}
-          className={`relative overflow-hidden rounded-[12px] border w-full flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 ${
+          className={`relative overflow-hidden rounded-[12px] border w-full mx-auto flex flex-col justify-between transition-all duration-500 ${
             isWide
-              ? "min-h-[420px] sm:min-h-0 sm:aspect-[16/9]"
-              : "min-h-[550px] sm:min-h-0 sm:aspect-[4/5]"
+              ? "min-h-[420px] sm:min-h-0 sm:aspect-[16/9] p-5 sm:p-7"
+              : isStory
+                ? "max-w-[395px] aspect-[9/16] p-5 sm:p-6"
+                : "min-h-[550px] sm:min-h-0 sm:aspect-[4/5] p-5 sm:p-7"
           }`}
           style={{
             backgroundColor: surf.posterBg,
@@ -649,7 +654,11 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
 
                 <dl
                   className={`mt-4 pt-3.5 border-t grid gap-3 anim-arrive-delay ${
-                    plate.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
+                    isStory
+                      ? "grid-cols-2 gap-y-3"
+                      : plate.stats.length === 4
+                        ? "grid-cols-2 sm:grid-cols-4"
+                        : "grid-cols-3"
                   }`}
                   style={{ borderColor: surf.posterBorder }}
                 >
@@ -702,7 +711,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
 
         {isFinal ? (
           <div className="flex flex-wrap items-center gap-1.5">
-            {/* Crisp Vercel segmented 4:5 / 16:9 ratio toggle */}
+            {/* Crisp Vercel segmented 9:16 | 4:5 | 16:9 ratio toggle */}
             <div
               role="group"
               aria-label="Poster aspect ratio"
@@ -712,8 +721,10 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
                 borderColor: surf.chromeBorder,
               }}
             >
-              {(["portrait", "landscape"] as const).map((fmt) => {
+              {(["story", "portrait", "landscape"] as const).map((fmt) => {
                 const act = cardFormat === fmt;
+                const label =
+                  fmt === "story" ? "9:16" : fmt === "portrait" ? "4:5" : "16:9";
                 return (
                   <button
                     key={fmt}
@@ -727,7 +738,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
                       color: act ? surf.primaryBtnText : surf.muted,
                     }}
                   >
-                    {fmt === "portrait" ? "4:5" : "16:9"}
+                    {label}
                   </button>
                 );
               })}

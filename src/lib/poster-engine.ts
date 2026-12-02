@@ -313,44 +313,6 @@ function formatHourClock(h: number): string {
   return hr < 12 ? `${hr}:00 AM` : `${hr - 12}:00 PM`;
 }
 
-function drawCurvedText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  cx: number,
-  cy: number,
-  radius: number,
-  midAngle: number,
-  color: string,
-  font: string
-) {
-  ctx.save();
-  ctx.font = font;
-  ctx.fillStyle = color;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  // Flip bottom-half text so it stays upright & effortless to read
-  const normA = ((midAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-  const flip = normA > 0.08 && normA < Math.PI - 0.08;
-  const totalW = ctx.measureText(text).width;
-  const totalAng = totalW / radius;
-  let curAng = flip ? midAngle + totalAng * 0.5 : midAngle - totalAng * 0.5;
-
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const cw = ctx.measureText(ch).width;
-    const step = cw / radius;
-    const a = flip ? curAng - step * 0.5 : curAng + step * 0.5;
-    ctx.save();
-    ctx.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-    ctx.rotate(flip ? a - Math.PI * 0.5 : a + Math.PI * 0.5);
-    ctx.fillText(ch, 0, 0);
-    ctx.restore();
-    curAng += flip ? -step : step;
-  }
-  ctx.restore();
-}
-
 /**
  * Vercel-polished, single-typeface (Inter) dynamic visualization renderer.
  * Zero monospace, zero green/brown — pure modern editorial color palettes +
@@ -924,260 +886,207 @@ export function drawLittField(
       );
     }
   } else if (kind === "hours") {
-    // PRECISION CHRONOGRAPH 24H ARC DIAL (guided by Nick's watch-arc reference)
-    // Outer radial tick ring + concentric shipping session arc bands + soft blue peak sector +
-    // inner 24h hub + razor-sharp clock needle pointing through peak hour / cursor!
+    // HORIZONTAL 24-HOUR TIMELINE TRACK CARDS (Nick's original staggered track concept)
+    // 3 full-width horizontal timeline rails (12a -> 12p -> 12a) with elevated typographic
+    // session cards seated at their real chronological time spans + frame captions above!
     const byHour = data.rhythm.byHour || Array(24).fill(0);
-    const maxH = Math.max(1, ...byHour);
-    let peakH = data.rhythm.peakHour;
-    for (let h = 0; h < 24; h++) {
-      if ((byHour[h] || 0) > (byHour[peakH] || 0)) peakH = h;
-    }
+    const sumRange = (startH: number, endH: number) => {
+      let s = 0;
+      for (let h = startH; h < endH; h++) s += byHour[((h % 24) + 24) % 24] || 0;
+      return s;
+    };
 
-    // Find peak 3-hour window start
-    let peakWinStart = 17;
-    let peakWinSum = -1;
+    // Find real peak 3-hour window
+    let pkStart = 17;
+    let pkSum = -1;
     for (let h = 0; h < 24; h++) {
-      const s =
-        (byHour[h] || 0) + (byHour[(h + 1) % 24] || 0) + (byHour[(h + 2) % 24] || 0);
-      if (s > peakWinSum) {
-        peakWinSum = s;
-        peakWinStart = h;
+      const s = sumRange(h, h + 3);
+      if (s > pkSum) {
+        pkSum = s;
+        pkStart = h;
       }
     }
-    const peakWinEnd = peakWinStart + 3;
+    const pkEnd = pkStart + 3;
+    const lateSum = sumRange(0, 4);
+    const midSum = sumRange(9, 15);
 
-    const cx = rect.x + rect.w * 0.5;
-    const cy = rect.y + rect.h * 0.51;
-    const outerR = Math.min(rect.w * 0.45, rect.h * 0.45);
-    const arcR = outerR * 0.78;
-    const arcThick = Math.max(15, outerR * 0.145);
-    const innerHubR = outerR * 0.34;
-    const hourToAngle = (h: number) => -Math.PI * 0.5 + (h / 24) * Math.PI * 2;
-    const dialEnter = easeOutCubic(enterSec / 0.65);
+    const rulerH = 22;
+    const bottomPad = 10;
+    const availH = Math.max(170, rect.h - rulerH - bottomPad);
+    const trackCount = 3;
+    const trackStep = availH / trackCount;
+    const railH = Math.max(9, Math.min(13, rect.h * 0.036));
+    const cardH = Math.max(44, Math.min(58, trackStep * 0.6));
+    const xForHour = (h: number) => rect.x + (Math.max(0, Math.min(24, h)) / 24) * rect.w;
 
-    // Pointer hover angle -> live hour inspection
+    // Hover horizontal scan -> exact hour readout
     let hovHour = -1;
-    let hovAngle = -1;
-    if (pointer) {
-      const dx = pointer.x - cx;
-      const dy = pointer.y - cy;
-      const dist = Math.hypot(dx, dy);
-      if (dist >= innerHubR * 0.5 && dist <= outerR * 1.15) {
-        const ang = Math.atan2(dy, dx);
-        hovAngle = ang;
-        let norm = ang + Math.PI * 0.5;
-        if (norm < 0) norm += Math.PI * 2;
-        hovHour = Math.floor((norm / (Math.PI * 2)) * 24) % 24;
-        hoverReadout = `${formatHourClock(hovHour)} · ${formatNumber(byHour[hovHour] || 0)} commits`;
-      }
+    if (pointer && pointer.x >= rect.x && pointer.x <= rect.x + rect.w) {
+      hovHour = Math.max(
+        0,
+        Math.min(23, Math.floor(((pointer.x - rect.x) / rect.w) * 24))
+      );
+      hoverReadout = `${formatHourClock(hovHour)} · ${formatNumber(byHour[hovHour] || 0)} commits`;
     }
 
-    // 1. Soft translucent Electric Cobalt highlight sector wedge behind Peak Window (reference hallmark!)
-    const pkA0 = hourToAngle(peakWinStart);
-    const pkA1 = hourToAngle(peakWinStart + (peakWinEnd - peakWinStart) * dialEnter);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, outerR * 0.99, pkA0, pkA1);
-    ctx.arc(cx, cy, arcR - arcThick * 0.5, pkA1, pkA0, true);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(9, 87, 253, 0.16)";
-    ctx.fill();
-    ctx.restore();
-
-    // 2. Crisp outer boundary hairline circle & 48 precision watch ticks
-    ctx.save();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-    ctx.stroke();
-
-    for (let i = 0; i < 48; i++) {
-      const ang = -Math.PI * 0.5 + (i / 48) * Math.PI * 2;
-      const isMajor = i % 6 === 0; // every 3 hours
-      const isHour = i % 2 === 0;
-      const hIdx = Math.floor(i / 2);
-      const count = isHour ? byHour[hIdx] || 0 : 0;
-      const tickIn = isMajor
-        ? outerR - 8
-        : isHour
-          ? outerR - (4 + (count / maxH) * 5)
-          : outerR - 3;
-
-      ctx.strokeStyle = isMajor
-        ? "rgba(255, 255, 255, 0.36)"
-        : count > maxH * 0.45
-          ? "rgba(56, 189, 248, 0.55)"
-          : "rgba(255, 255, 255, 0.14)";
-      ctx.lineWidth = isMajor ? 1.5 : 1;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(ang) * tickIn, cy + Math.sin(ang) * tickIn);
-      ctx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // 3. Outer ring perimeter labels (12a, 3a, 6a, 9a, 12p, 3p, 6p, 9p) in crisp Inter
+    // Subtle vertical 6-hour guide hairlines + top 24h ruler labels
     ctx.save();
     ctx.font = `500 10.5px ${sansFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const lblR = outerR - 18;
-    for (let h = 0; h < 24; h += 3) {
-      const ang = hourToAngle(h);
-      const inPeak = h >= peakWinStart && h <= peakWinEnd;
-      ctx.fillStyle = inPeak ? "#60A5FA" : "rgba(255, 255, 255, 0.48)";
-      ctx.fillText(formatHourShort(h), cx + Math.cos(ang) * lblR, cy + Math.sin(ang) * lblR);
+    const rulerTicks = [
+      { h: 0, label: "12a", align: "left" as CanvasTextAlign },
+      { h: 6, label: "6a", align: "center" as CanvasTextAlign },
+      { h: 12, label: "12p", align: "center" as CanvasTextAlign },
+      { h: 18, label: "6p", align: "center" as CanvasTextAlign },
+      { h: 24, label: "12a", align: "right" as CanvasTextAlign },
+    ];
+    for (const tk of rulerTicks) {
+      const tx = xForHour(tk.h);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(tx, rect.y + rulerH);
+      ctx.lineTo(tx, rect.y + rect.h - bottomPad);
+      ctx.stroke();
+
+      ctx.textAlign = tk.align;
+      ctx.fillStyle =
+        tk.h === 18 ? "#38BDF8" : surf.subtle;
+      ctx.fillText(tk.label, tx, rect.y + 8);
     }
     ctx.restore();
 
-    // 4. Concentric shipping session arc bands (like watch calendar blocks!)
-    // Session A: Morning / Midday cadence (8a -> 4p) in crisp metallic graphite/silver
-    const sessions: Array<{
+    // 3 staggered session tracks (center -> left -> right, faithful to Nick's sketch rhythm!)
+    const tracks: Array<{
       start: number;
       end: number;
-      color: string;
-      textColor: string;
-      label: string;
+      caption: string;
+      title: string;
+      bg: string;
+      fg: string;
+      border: string;
+      captionColor: string;
       glow?: string;
+      isPeak?: boolean;
     }> = [
       {
-        start: 8,
-        end: 16,
-        color: "#27272A",
-        textColor: "#D4D4D8",
-        label: "Day flow",
+        start: 9,
+        end: 15,
+        caption: `9a–3p · ${formatNumber(midSum)} commits`,
+        title: "Day flow",
+        bg: "#FAFAFA",
+        fg: "#09090B",
+        border: "rgba(255, 255, 255, 0.9)",
+        captionColor: surf.subtle,
       },
       {
-        start: 22,
-        end: 25.5,
-        color: "#1F1F24",
-        textColor: "#A1A1AA",
-        label: "Late night",
+        start: 0.4,
+        end: 6.2,
+        caption: `12a–4a · ${formatNumber(lateSum)} commits`,
+        title: "Late night",
+        bg: "#18181C",
+        fg: "#F4F4F5",
+        border: "rgba(255, 255, 255, 0.14)",
+        captionColor: surf.subtle,
       },
       {
-        start: peakWinStart,
-        end: peakWinEnd,
-        color: "#0957FD",
-        textColor: "#FFFFFF",
-        label: `Peak · ${peakWinSum}`,
-        glow: "rgba(9, 87, 253, 0.55)",
+        start: Math.min(16.2, pkStart),
+        end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)),
+        caption: `${formatHourShort(pkStart)}–${formatHourShort(pkEnd)} · ${formatNumber(pkSum)} commits · Peak`,
+        title: data.rhythm.peakWindowLabel.replace(" – ", "–"),
+        bg: "#0957FD",
+        fg: "#FFFFFF",
+        border: "rgba(96, 165, 250, 0.55)",
+        captionColor: "#38BDF8",
+        glow: "rgba(9, 87, 253, 0.48)",
+        isPeak: true,
       },
     ];
 
-    for (const s of sessions) {
-      const a0 = hourToAngle(s.start);
-      const a1 = hourToAngle(s.start + (s.end - s.start) * dialEnter);
+    tracks.forEach((tr, idx) => {
+      const centerY = rect.y + rulerH + trackStep * (idx + 0.55);
+      const railEnter = easeOutCubic((enterSec - idx * 0.09) / 0.42);
+      const cardEnter = easeOutCubic((enterSec - (0.14 + idx * 0.11)) / 0.5);
+
+      // Full-width crisp horizontal track bar
       ctx.save();
-      if (s.glow) {
-        ctx.shadowColor = s.glow;
-        ctx.shadowBlur = 18;
-      }
-      ctx.strokeStyle = s.color;
-      ctx.lineWidth = arcThick;
-      ctx.lineCap = "butt";
+      ctx.fillStyle = tr.isPeak ? "rgba(9, 87, 253, 0.28)" : "rgba(255, 255, 255, 0.12)";
       ctx.beginPath();
-      ctx.arc(cx, cy, arcR, a0, a1);
-      ctx.stroke();
+      ctx.roundRect(rect.x, centerY - railH * 0.5, rect.w * railEnter, railH, 2);
+      ctx.fill();
       ctx.restore();
 
-      // Radial boundary connector lines from inner hub to Peak arc edges (clean architectural reference touch)
-      if (s.glow && dialEnter > 0.5) {
+      // Card geometry anchored to exact chronological time span (with clean min width so typography breathes)
+      const rawX0 = xForHour(tr.start);
+      const rawX1 = xForHour(tr.end);
+      const minCardW = Math.min(rect.w * 0.44, 158);
+      const cardW = Math.max(minCardW, rawX1 - rawX0);
+      const targetX = Math.max(rect.x, Math.min(rect.x + rect.w - cardW, rawX0));
+      const drift = Math.sin(t * 0.9 + idx * 1.4) * 2.5;
+      const cardX = targetX + (1 - cardEnter) * -18 + drift;
+      const cardY = centerY - cardH * 0.5;
+
+      const isHovCard =
+        pointer &&
+        pointer.x >= cardX &&
+        pointer.x <= cardX + cardW &&
+        pointer.y >= cardY - 14 &&
+        pointer.y <= cardY + cardH;
+
+      // Quiet Figma-style frame caption right above the card's left edge
+      if (cardEnter > 0.35) {
         ctx.save();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.36)";
-        ctx.lineWidth = 1.25;
-        [a0, a1].forEach((edgeA) => {
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(edgeA) * (innerHubR + 6), cy + Math.sin(edgeA) * (innerHubR + 6));
-          ctx.lineTo(cx + Math.cos(edgeA) * (arcR - arcThick * 0.5), cy + Math.sin(edgeA) * (arcR - arcThick * 0.5));
-          ctx.stroke();
-        });
+        ctx.globalAlpha = Math.min(1, (cardEnter - 0.35) / 0.45);
+        ctx.font = `500 10.5px ${sansFont}`;
+        ctx.fillStyle = isHovCard ? surf.fg : tr.captionColor;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(tr.caption, cardX, cardY - 5);
         ctx.restore();
       }
-    }
 
-    // 5. Inner subtle concentric 24h hub band
-    ctx.save();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-    ctx.lineWidth = Math.max(10, outerR * 0.085);
-    ctx.beginPath();
-    ctx.arc(cx, cy, innerHubR, -Math.PI * 1.15, Math.PI * 0.15);
-    ctx.stroke();
+      // Elevated crisp typographic block card seated on the track
+      if (cardEnter > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, cardEnter * 1.3);
+        if (tr.glow) {
+          ctx.shadowColor = tr.glow;
+          ctx.shadowBlur = isHovCard ? 26 : 18;
+        }
+        ctx.fillStyle = tr.bg;
+        ctx.beginPath();
+        ctx.roundRect(cardX, cardY, cardW, cardH, 6);
+        ctx.fill();
 
-    ctx.font = `500 9px ${sansFont}`;
-    ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("12a", cx, cy - innerHubR);
-    ctx.fillText("6a", cx + innerHubR, cy);
-    ctx.fillText("12p", cx, cy + innerHubR);
-    ctx.fillText("6p", cx - innerHubR, cy);
-    ctx.restore();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = isHovCard ? "#FFFFFF" : tr.border;
+        ctx.lineWidth = isHovCard ? 1.5 : 1;
+        ctx.stroke();
 
-    // 6. Razor-thin precision clock needle pointing from center to inner edge of outer ring
-    const gentleOsc = Math.sin(t * 0.9) * 0.05;
-    const needleAngle = hovHour >= 0 ? hovAngle : hourToAngle(peakH) + gentleOsc;
-    ctx.save();
-    ctx.strokeStyle = "#FAFAFA";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(cx - Math.cos(needleAngle) * 12, cy - Math.sin(needleAngle) * 12);
-    ctx.lineTo(cx + Math.cos(needleAngle) * (arcR - arcThick * 0.5 - 2), cy + Math.sin(needleAngle) * (arcR - arcThick * 0.5 - 2));
-    ctx.stroke();
-
-    // Crisp outer indicator dot right outside the arc
-    ctx.fillStyle = "#38BDF8";
-    ctx.beginPath();
-    ctx.arc(
-      cx + Math.cos(needleAngle) * (arcR + arcThick * 0.5 + 4),
-      cy + Math.sin(needleAngle) * (arcR + arcThick * 0.5 + 4),
-      3,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
-
-    // Center hub jewel pin
-    ctx.fillStyle = "#FAFAFA";
-    ctx.beginPath();
-    ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#09090B";
-    ctx.beginPath();
-    ctx.arc(cx, cy, 1.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Draw curved session labels on top so text is always crisp & unobstructed
-    if (dialEnter > 0.72) {
-      for (const s of sessions) {
-        const a0 = hourToAngle(s.start);
-        const a1 = hourToAngle(s.start + (s.end - s.start) * dialEnter);
-        drawCurvedText(
-          ctx,
-          s.label,
-          cx,
-          cy,
-          arcR,
-          (a0 + a1) * 0.5,
-          s.textColor,
-          `600 10.5px ${sansFont}`
-        );
+        // Crisp left-aligned Inter display word inside card
+        const titleSize = Math.max(15, Math.min(22, cardH * 0.4));
+        ctx.font = `600 ${titleSize.toFixed(1)}px ${sansFont}`;
+        ctx.fillStyle = tr.fg;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(tr.title, cardX + 14, centerY + 0.5);
+        ctx.restore();
       }
-    }
+    });
 
-    // 7. Crisp center digital time pill above hub
-    const displayHour = hovHour >= 0 ? hovHour : peakH;
+    // Subtle live vertical scan hairline (follows hover pointer or glides gently)
+    const scanX =
+      hovHour >= 0 && pointer
+        ? pointer.x
+        : xForHour(((t * 1.8) % 24));
     ctx.save();
-    ctx.font = `600 11.5px ${sansFont}`;
-    ctx.fillStyle = "#FAFAFA";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(formatHourClock(displayHour), cx, cy - innerHubR * 0.45);
-    ctx.font = `500 9.5px ${sansFont}`;
-    ctx.fillStyle = "#38BDF8";
-    ctx.fillText(`${byHour[displayHour] || 0} commits`, cx, cy + innerHubR * 0.48);
+    ctx.strokeStyle = hovHour >= 0 ? "rgba(56, 189, 248, 0.55)" : "rgba(255, 255, 255, 0.10)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(scanX, rect.y + rulerH);
+    ctx.lineTo(scanX, rect.y + rect.h - bottomPad);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -1208,7 +1117,7 @@ function wrapText(
 
 /**
  * Exports a Vercel-polished 2x high-DPI PNG poster (single Inter typeface, zero mono)
- * in any of the 4 Collector Editions (Cobalt, Electric, Ember, Paper) in 4:5 or 16:9.
+ * in any of the 4 Collector Editions (Cobalt, Electric, Ember, Paper) in 9:16, 4:5, or 16:9.
  */
 export function renderFullPosterToCanvas(
   canvas: HTMLCanvasElement,
@@ -1216,8 +1125,9 @@ export function renderFullPosterToCanvas(
   edition: PosterEdition,
   format: CardFormat
 ) {
-  const width = format === "portrait" ? 1080 : 1200;
-  const height = format === "portrait" ? 1350 : 675; // true 16:9!
+  const width = format === "landscape" ? 1200 : 1080;
+  const height =
+    format === "story" ? 1920 : format === "portrait" ? 1350 : 675;
   const dpr = 2;
 
   canvas.width = width * dpr;
@@ -1300,7 +1210,68 @@ export function renderFullPosterToCanvas(
     { val: formatNumber(data.totals.pullRequests), label: "Pull requests", accent: false },
   ];
 
-  if (format === "portrait") {
+  if (format === "story") {
+    // 9:16 Mobile Story / Reels / Lockscreen Edition (1080x1920)
+    const pad = 76;
+    const innerW = width - pad * 2;
+
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    ctx.fillStyle = surf.fg;
+    ctx.font = `600 26px ${sans}`;
+    ctx.fillText(`@${data.user.login}`, pad, pad + 12);
+
+    ctx.fillStyle = surf.subtle;
+    ctx.font = `500 22px ${sans}`;
+    const yearStr = `Git Wrapped ${data.year}`;
+    ctx.fillText(yearStr, width - pad - ctx.measureText(yearStr).width, pad + 15);
+
+    drawLittField(ctx, "horizon", data, edition, 1.2, 2.0, {
+      x: pad,
+      y: pad + 180,
+      w: innerW,
+      h: 780,
+    });
+
+    const hero = data.personality.archetype;
+    const fs = 96;
+    ctx.textAlign = "left";
+    ctx.fillStyle = surf.fg;
+    ctx.font = `600 ${fs}px ${sans}`;
+    const heroLines = wrapText(ctx, hero, innerW, 2);
+    ctx.textBaseline = "top";
+    heroLines.forEach((l, i) => ctx.fillText(l, pad - 2, height - pad - 540 + i * 102));
+
+    ctx.fillStyle = surf.muted;
+    ctx.font = `400 32px ${sans}`;
+    wrapText(ctx, data.personality.tagline, innerW * 0.94, 3).forEach((l, i) =>
+      ctx.fillText(l, pad, height - pad - 322 + i * 44)
+    );
+
+    // 2x2 generous mobile stat grid
+    const stripY = height - pad - 186;
+    ctx.strokeStyle = surf.posterBorder;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, stripY);
+    ctx.lineTo(width - pad, stripY);
+    ctx.stroke();
+
+    const colW = innerW / 2;
+    stats.forEach((st, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const sx = pad + col * colW;
+      const sy = stripY + 26 + row * 82;
+      ctx.fillStyle = surf.subtle;
+      ctx.font = `500 18px ${sans}`;
+      ctx.fillText(st.label, sx, sy);
+
+      ctx.fillStyle = st.accent ? surf.accentText : surf.fg;
+      ctx.font = `600 34px ${sans}`;
+      ctx.fillText(st.val, sx, sy + 26);
+    });
+  } else if (format === "portrait") {
     const pad = 64;
     const innerW = width - pad * 2;
 

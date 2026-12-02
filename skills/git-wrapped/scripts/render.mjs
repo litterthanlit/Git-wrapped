@@ -338,22 +338,6 @@ function buildHtml(data) {
       ctx.restore();
     }
 
-    function drawCurvedText(ctx, text, cx, cy, radius, midAngle, color, font) {
-      ctx.save(); ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      const normA = ((midAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-      const flip = normA > 0.08 && normA < Math.PI - 0.08;
-      const totalAng = ctx.measureText(text).width / radius;
-      let curAng = flip ? midAngle + totalAng * 0.5 : midAngle - totalAng * 0.5;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], step = ctx.measureText(ch).width / radius;
-        const a = flip ? curAng - step * 0.5 : curAng + step * 0.5;
-        ctx.save(); ctx.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
-        ctx.rotate(flip ? a - Math.PI * 0.5 : a + Math.PI * 0.5); ctx.fillText(ch, 0, 0); ctx.restore();
-        curAng += flip ? -step : step;
-      }
-      ctx.restore();
-    }
-
     function drawLittField(ctx, kind, mood, timeSec, enterSec, rect, ptr) {
       const surf = MOOD_SURFACES[mood];
       const cols = 12, rows = kind === "repos" ? 5 : 8;
@@ -561,120 +545,72 @@ function buildHtml(data) {
           drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#3F3F46", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
         }
       } else if (kind === "hours") {
-        // PRECISION CHRONOGRAPH 24H ARC DIAL
-        const byH = DATA.rhythm.byHour || Array(24).fill(0), maxH = Math.max(1, ...byH);
-        let peakH = DATA.rhythm.peakHour || 0;
-        for (let h = 0; h < 24; h++) if ((byH[h] || 0) > (byH[peakH] || 0)) peakH = h;
-
+        // HORIZONTAL 24-HOUR TIMELINE TRACK CARDS
+        const byH = DATA.rhythm.byHour || Array(24).fill(0);
+        const sumRange = (sH, eH) => { let s = 0; for (let h = sH; h < eH; h++) s += byH[((h % 24) + 24) % 24] || 0; return s; };
         let pkStart = 17, pkSum = -1;
-        for (let h = 0; h < 24; h++) {
-          const s = (byH[h] || 0) + (byH[(h + 1) % 24] || 0) + (byH[(h + 2) % 24] || 0);
-          if (s > pkSum) { pkSum = s; pkStart = h; }
-        }
-        const pkEnd = pkStart + 3;
+        for (let h = 0; h < 24; h++) { const s = sumRange(h, h + 3); if (s > pkSum) { pkSum = s; pkStart = h; } }
+        const pkEnd = pkStart + 3, lateSum = sumRange(0, 4), midSum = sumRange(9, 15);
 
-        const cx = rect.x + rect.w * 0.5, cy = rect.y + rect.h * 0.51;
-        const outerR = Math.min(rect.w * 0.45, rect.h * 0.45);
-        const arcR = outerR * 0.78, arcThick = Math.max(15, outerR * 0.145), innerHubR = outerR * 0.34;
-        const h2a = (h) => -Math.PI * 0.5 + (h / 24) * Math.PI * 2;
-        const dEn = easeOut(enterSec / 0.65);
+        const rulerH = 22, bottomPad = 10, availH = Math.max(170, rect.h - rulerH - bottomPad);
+        const trackStep = availH / 3, railH = Math.max(9, Math.min(13, rect.h * 0.036));
+        const cardH = Math.max(44, Math.min(58, trackStep * 0.6));
+        const xForH = (h) => rect.x + (Math.max(0, Math.min(24, h)) / 24) * rect.w;
 
-        let hovH = -1, hovA = -1;
-        if (ptr) {
-          const dx = ptr.x - cx, dy = ptr.y - cy, d = Math.hypot(dx, dy);
-          if (d >= innerHubR * 0.5 && d <= outerR * 1.15) {
-            hovA = Math.atan2(dy, dx);
-            let norm = hovA + Math.PI * 0.5; if (norm < 0) norm += Math.PI * 2;
-            hovH = Math.floor((norm / (Math.PI * 2)) * 24) % 24;
-            hovText = \`\${fmtHourClock(hovH)} · \${fmtNum(byH[hovH] || 0)} commits\`;
-          }
+        let hovH = -1;
+        if (ptr && ptr.x >= rect.x && ptr.x <= rect.x + rect.w) {
+          hovH = Math.max(0, Math.min(23, Math.floor(((ptr.x - rect.x) / rect.w) * 24)));
+          hovText = \`\${fmtHourClock(hovH)} · \${fmtNum(byH[hovH] || 0)} commits\`;
         }
 
-        // Soft Electric Cobalt peak sector wedge
-        const pkA0 = h2a(pkStart), pkA1 = h2a(pkStart + (pkEnd - pkStart) * dEn);
-        ctx.save();
-        ctx.beginPath(); ctx.arc(cx, cy, outerR * 0.99, pkA0, pkA1); ctx.arc(cx, cy, arcR - arcThick * 0.5, pkA1, pkA0, true); ctx.closePath();
-        ctx.fillStyle = "rgba(9,87,253,0.16)"; ctx.fill(); ctx.restore();
-
-        // Outer ring + 48 precision watch ticks
-        ctx.save();
-        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(cx, cy, outerR, 0, Math.PI * 2); ctx.stroke();
-        for (let i = 0; i < 48; i++) {
-          const a = -Math.PI * 0.5 + (i / 48) * Math.PI * 2, isMaj = i % 6 === 0, isHr = i % 2 === 0;
-          const cnt = isHr ? byH[Math.floor(i / 2)] || 0 : 0;
-          const tIn = isMaj ? outerR - 8 : isHr ? outerR - (4 + (cnt / maxH) * 5) : outerR - 3;
-          ctx.strokeStyle = isMaj ? "rgba(255,255,255,0.36)" : cnt > maxH * 0.45 ? "rgba(56,189,248,0.55)" : "rgba(255,255,255,0.14)";
-          ctx.lineWidth = isMaj ? 1.5 : 1;
-          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * tIn, cy + Math.sin(a) * tIn); ctx.lineTo(cx + Math.cos(a) * outerR, cy + Math.sin(a) * outerR); ctx.stroke();
-        }
+        ctx.save(); ctx.font = \`500 10.5px \${SANS}\`; ctx.textBaseline = "middle";
+        [{ h: 0, l: "12a", a: "left" }, { h: 6, l: "6a", a: "center" }, { h: 12, l: "12p", a: "center" }, { h: 18, l: "6p", a: "center" }, { h: 24, l: "12a", a: "right" }].forEach((tk) => {
+          const tx = xForH(tk.h);
+          ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(tx, rect.y + rulerH); ctx.lineTo(tx, rect.y + rect.h - bottomPad); ctx.stroke();
+          ctx.textAlign = tk.a; ctx.fillStyle = tk.h === 18 ? "#38BDF8" : surf.subtle;
+          ctx.fillText(tk.l, tx, rect.y + 8);
+        });
         ctx.restore();
 
-        // Outer perimeter labels
-        ctx.save(); ctx.font = \`500 10.5px \${SANS}\`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        const lblR = outerR - 18;
-        for (let h = 0; h < 24; h += 3) {
-          const a = h2a(h), inPk = h >= pkStart && h <= pkEnd;
-          ctx.fillStyle = inPk ? "#60A5FA" : "rgba(255,255,255,0.48)";
-          ctx.fillText(fmtHourShort(h), cx + Math.cos(a) * lblR, cy + Math.sin(a) * lblR);
-        }
-        ctx.restore();
-
-        // Concentric session arc bands
-        const sessions = [
-          { start: 8, end: 16, color: "#27272A", tc: "#D4D4D8", label: "Day flow" },
-          { start: 22, end: 25.5, color: "#1F1F24", tc: "#A1A1AA", label: "Late night" },
-          { start: pkStart, end: pkEnd, color: "#0957FD", tc: "#FFFFFF", label: \`Peak · \${pkSum}\`, glow: "rgba(9,87,253,0.55)" }
+        const tracks = [
+          { start: 9, end: 15, caption: \`9a–3p · \${fmtNum(midSum)} commits\`, title: "Day flow", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle },
+          { start: 0.4, end: 6.2, caption: \`12a–4a · \${fmtNum(lateSum)} commits\`, title: "Late night", bg: "#18181C", fg: "#F4F4F5", border: "rgba(255,255,255,0.14)", capCol: surf.subtle },
+          { start: Math.min(16.2, pkStart), end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: DATA.rhythm.peakWindowLabel.replace(" – ", "–"), bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
         ];
-        for (const s of sessions) {
-          const a0 = h2a(s.start), a1 = h2a(s.start + (s.end - s.start) * dEn);
-          ctx.save();
-          if (s.glow) { ctx.shadowColor = s.glow; ctx.shadowBlur = 18; }
-          ctx.strokeStyle = s.color; ctx.lineWidth = arcThick; ctx.lineCap = "butt";
-          ctx.beginPath(); ctx.arc(cx, cy, arcR, a0, a1); ctx.stroke(); ctx.restore();
-          if (s.glow && dEn > 0.5) {
-            ctx.save(); ctx.strokeStyle = "rgba(56,189,248,0.36)"; ctx.lineWidth = 1.25;
-            [a0, a1].forEach((ea) => {
-              ctx.beginPath(); ctx.moveTo(cx + Math.cos(ea) * (innerHubR + 6), cy + Math.sin(ea) * (innerHubR + 6));
-              ctx.lineTo(cx + Math.cos(ea) * (arcR - arcThick * 0.5), cy + Math.sin(ea) * (arcR - arcThick * 0.5)); ctx.stroke();
-            });
-            ctx.restore();
+
+        tracks.forEach((tr, idx) => {
+          const cY = rect.y + rulerH + trackStep * (idx + 0.55);
+          const rEn = easeOut((enterSec - idx * 0.09) / 0.42), cEn = easeOut((enterSec - (0.14 + idx * 0.11)) / 0.5);
+          ctx.save(); ctx.fillStyle = tr.isPeak ? "rgba(9,87,253,0.28)" : "rgba(255,255,255,0.12)";
+          ctx.beginPath(); ctx.roundRect(rect.x, cY - railH * 0.5, rect.w * rEn, railH, 2); ctx.fill(); ctx.restore();
+
+          const rawX0 = xForH(tr.start), rawX1 = xForH(tr.end);
+          const cardW = Math.max(Math.min(rect.w * 0.44, 158), rawX1 - rawX0);
+          const targetX = Math.max(rect.x, Math.min(rect.x + rect.w - cardW, rawX0));
+          const cardX = targetX + (1 - cEn) * -18 + Math.sin(t * 0.9 + idx * 1.4) * 2.5;
+          const cardY = cY - cardH * 0.5;
+          const isH = ptr && ptr.x >= cardX && ptr.x <= cardX + cardW && ptr.y >= cardY - 14 && ptr.y <= cardY + cardH;
+
+          if (cEn > 0.35) {
+            ctx.save(); ctx.globalAlpha = Math.min(1, (cEn - 0.35) / 0.45);
+            ctx.font = \`500 10.5px \${SANS}\`; ctx.fillStyle = isH ? surf.fg : tr.capCol;
+            ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillText(tr.caption, cardX, cardY - 5); ctx.restore();
           }
-        }
-
-        // Inner subtle hub ring + cardinals
-        ctx.save();
-        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = Math.max(10, outerR * 0.085);
-        ctx.beginPath(); ctx.arc(cx, cy, innerHubR, -Math.PI * 1.15, Math.PI * 0.15); ctx.stroke();
-        ctx.font = \`500 9px \${SANS}\`; ctx.fillStyle = "rgba(255,255,255,0.42)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("12a", cx, cy - innerHubR); ctx.fillText("6a", cx + innerHubR, cy);
-        ctx.fillText("12p", cx, cy + innerHubR); ctx.fillText("6p", cx - innerHubR, cy); ctx.restore();
-
-        // Precision clock needle terminating cleanly at arc inner rim
-        const needleA = hovH >= 0 ? hovA : h2a(peakH) + Math.sin(t * 0.9) * 0.05;
-        ctx.save();
-        ctx.strokeStyle = "#FAFAFA"; ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(cx - Math.cos(needleA) * 12, cy - Math.sin(needleA) * 12);
-        ctx.lineTo(cx + Math.cos(needleA) * (arcR - arcThick * 0.5 - 2), cy + Math.sin(needleA) * (arcR - arcThick * 0.5 - 2)); ctx.stroke();
-        ctx.fillStyle = "#38BDF8"; ctx.beginPath();
-        ctx.arc(cx + Math.cos(needleA) * (arcR + arcThick * 0.5 + 4), cy + Math.sin(needleA) * (arcR + arcThick * 0.5 + 4), 3, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#FAFAFA"; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#09090B"; ctx.beginPath(); ctx.arc(cx, cy, 1.4, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-
-        if (dEn > 0.72) {
-          for (const s of sessions) {
-            const a0 = h2a(s.start), a1 = h2a(s.start + (s.end - s.start) * dEn);
-            drawCurvedText(ctx, s.label, cx, cy, arcR, (a0 + a1) * 0.5, s.tc, \`600 10.5px \${SANS}\`);
+          if (cEn > 0.05) {
+            ctx.save(); ctx.globalAlpha = Math.min(1, cEn * 1.3);
+            if (tr.glow) { ctx.shadowColor = tr.glow; ctx.shadowBlur = isH ? 26 : 18; }
+            ctx.fillStyle = tr.bg; ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 6); ctx.fill();
+            ctx.shadowBlur = 0; ctx.strokeStyle = isH ? "#FFFFFF" : tr.border; ctx.lineWidth = isH ? 1.5 : 1; ctx.stroke();
+            const ts = Math.max(15, Math.min(22, cardH * 0.4));
+            ctx.font = \`600 \${ts.toFixed(1)}px \${SANS}\`; ctx.fillStyle = tr.fg; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+            ctx.fillText(tr.title, cardX + 14, cY + 0.5); ctx.restore();
           }
-        }
+        });
 
-        const dispH = hovH >= 0 ? hovH : peakH;
-        ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = \`600 11.5px \${SANS}\`; ctx.fillStyle = "#FAFAFA"; ctx.fillText(fmtHourClock(dispH), cx, cy - innerHubR * 0.45);
-        ctx.font = \`500 9.5px \${SANS}\`; ctx.fillStyle = "#38BDF8"; ctx.fillText(\`\${byH[dispH] || 0} commits\`, cx, cy + innerHubR * 0.48);
-        ctx.restore();
+        const scanX = hovH >= 0 && ptr ? ptr.x : xForH((t * 1.8) % 24);
+        ctx.save(); ctx.strokeStyle = hovH >= 0 ? "rgba(56,189,248,0.55)" : "rgba(255,255,255,0.10)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(scanX, rect.y + rulerH); ctx.lineTo(scanX, rect.y + rect.h - bottomPad); ctx.stroke(); ctx.restore();
       }
       return hovText;
     }
@@ -692,7 +628,9 @@ function buildHtml(data) {
 
     function exportPosterPng() {
       const canvas = document.getElementById("exportCanvas");
-      const w = cardFormat === "portrait" ? 1080 : 1200, h = cardFormat === "portrait" ? 1350 : 675, dpr = 2;
+      const w = cardFormat === "landscape" ? 1200 : 1080;
+      const h = cardFormat === "story" ? 1920 : cardFormat === "portrait" ? 1350 : 675;
+      const dpr = 2;
       canvas.width = w * dpr; canvas.height = h * dpr;
       const ctx = canvas.getContext("2d"); ctx.save(); ctx.scale(dpr, dpr);
       const surf = MOOD_SURFACES[edition];
@@ -720,7 +658,28 @@ function buildHtml(data) {
         { val: fmtNum(DATA.totals.pullRequests), label: "Pull requests", accent: false }
       ];
 
-      if (cardFormat === "portrait") {
+      if (cardFormat === "story") {
+        const pad = 76, innerW = w - pad * 2;
+        ctx.textBaseline = "top"; ctx.textAlign = "left";
+        ctx.fillStyle = surf.fg; ctx.font = \`600 26px \${SANS}\`; ctx.fillText(\`@\${DATA.user.login}\`, pad, pad + 12);
+        ctx.fillStyle = surf.subtle; ctx.font = \`500 22px \${SANS}\`;
+        const ys = \`Git Wrapped \${DATA.year}\`; ctx.fillText(ys, w - pad - ctx.measureText(ys).width, pad + 15);
+        drawLittField(ctx, "horizon", edition, 1.2, 2.0, { x: pad, y: pad + 180, w: innerW, h: 780 }, null);
+
+        ctx.textAlign = "left"; ctx.fillStyle = surf.fg; ctx.font = \`600 96px \${SANS}\`; ctx.textBaseline = "top";
+        wrapText(ctx, DATA.personality.archetype, innerW, 2).forEach((l, i) => ctx.fillText(l, pad - 2, h - pad - 540 + i * 102));
+        ctx.fillStyle = surf.muted; ctx.font = \`400 32px \${SANS}\`;
+        wrapText(ctx, DATA.personality.tagline, innerW * 0.94, 3).forEach((l, i) => ctx.fillText(l, pad, h - pad - 322 + i * 44));
+
+        const stripY = h - pad - 186; ctx.strokeStyle = surf.posterBorder; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad, stripY); ctx.lineTo(w - pad, stripY); ctx.stroke();
+        const colW = innerW / 2;
+        stats.forEach((st, i) => {
+          const sx = pad + (i % 2) * colW, sy = stripY + 26 + Math.floor(i / 2) * 82;
+          ctx.fillStyle = surf.subtle; ctx.font = \`500 18px \${SANS}\`; ctx.fillText(st.label, sx, sy);
+          ctx.fillStyle = st.accent ? surf.accentText : surf.fg; ctx.font = \`600 34px \${SANS}\`; ctx.fillText(st.val, sx, sy + 26);
+        });
+      } else if (cardFormat === "portrait") {
         const pad = 64, innerW = w - pad * 2;
         ctx.textBaseline = "top"; ctx.textAlign = "left";
         ctx.fillStyle = surf.fg; ctx.font = \`600 22px \${SANS}\`; ctx.fillText(\`@\${DATA.user.login}\`, pad, pad);
@@ -852,9 +811,10 @@ function buildHtml(data) {
       lastHover = null; pointer = null;
       const mood = currentMood(), surf = MOOD_SURFACES[mood], pl = PLATES[index];
       const isFinal = index === PLATES.length - 1;
+      const isStory = isFinal && cardFormat === "story";
       const isWide = isFinal && cardFormat === "landscape";
 
-      // Live 4:5 / 16:9 shell resize
+      // Live 9:16 / 4:5 / 16:9 shell resize
       ["topBar", "mainWrap", "bottomBar"].forEach((id) => {
         const el = document.getElementById(id);
         el.classList.toggle("max-w-[920px]", isWide);
@@ -871,13 +831,20 @@ function buildHtml(data) {
 
       buildEditionDots(surf); buildRail();
 
+      const railEl = document.getElementById("progressRail");
+      railEl.classList.add("w-full", "mx-auto");
+      railEl.classList.toggle("max-w-[395px]", isStory);
+
       const frame = document.getElementById("posterFrame");
       frame.style.backgroundColor = surf.posterBg; frame.style.backgroundImage = surf.posterGrad;
       frame.style.borderColor = surf.posterBorder; frame.style.color = surf.fg; frame.style.boxShadow = surf.shadow;
+      frame.classList.add("mx-auto");
       frame.classList.toggle("sm:aspect-[16/9]", isWide);
       frame.classList.toggle("min-h-[420px]", isWide);
-      frame.classList.toggle("sm:aspect-[4/5]", !isWide);
-      frame.classList.toggle("min-h-[550px]", !isWide);
+      frame.classList.toggle("max-w-[395px]", isStory);
+      frame.classList.toggle("aspect-[9/16]", isStory);
+      frame.classList.toggle("sm:aspect-[4/5]", !isWide && !isStory);
+      frame.classList.toggle("min-h-[550px]", !isWide && !isStory);
 
       const tl = document.getElementById("topLeftText"), tr = document.getElementById("topRightText");
       tl.textContent = pl.topLeft; tl.style.color = surf.muted;
@@ -901,7 +868,7 @@ function buildHtml(data) {
         \`;
       } else {
         const sizeExpr = pl.headline.length > 14 ? "clamp(1.85rem,5.4vw,2.75rem)" : "clamp(2.3rem,6.8vw,3.35rem)";
-        const colsCls = pl.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3";
+        const colsCls = isStory ? "grid-cols-2 gap-y-3" : pl.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3";
         bodyWrap.innerHTML = \`
           <div id="fieldWrap" class="flex-1 my-4 sm:my-5 min-h-[225px] flex items-center justify-center">
             <canvas id="fieldCanvas" class="block w-full h-full"></canvas>
@@ -942,12 +909,14 @@ function buildHtml(data) {
       if (isFinal) {
         center.innerHTML = \`
           <div role="group" aria-label="Poster aspect ratio" class="inline-flex items-center rounded-[6px] border p-0.5" style="background:\${surf.chromeBg};border-color:\${surf.chromeBorder};">
-            <button id="fmtPort" type="button" class="rounded-[4px] px-2 py-1 font-tabular text-xs font-medium cursor-pointer" style="background:\${!isWide ? surf.primaryBtnBg : "transparent"};color:\${!isWide ? surf.primaryBtnText : surf.muted};">4:5</button>
+            <button id="fmtStory" type="button" class="rounded-[4px] px-2 py-1 font-tabular text-xs font-medium cursor-pointer" style="background:\${isStory ? surf.primaryBtnBg : "transparent"};color:\${isStory ? surf.primaryBtnText : surf.muted};">9:16</button>
+            <button id="fmtPort" type="button" class="rounded-[4px] px-2 py-1 font-tabular text-xs font-medium cursor-pointer" style="background:\${!isWide && !isStory ? surf.primaryBtnBg : "transparent"};color:\${!isWide && !isStory ? surf.primaryBtnText : surf.muted};">4:5</button>
             <button id="fmtLand" type="button" class="rounded-[4px] px-2 py-1 font-tabular text-xs font-medium cursor-pointer" style="background:\${isWide ? surf.primaryBtnBg : "transparent"};color:\${isWide ? surf.primaryBtnText : surf.muted};">16:9</button>
           </div>
           <button id="dlBtn" type="button" class="rounded-[6px] px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 cursor-pointer" style="background:\${surf.primaryBtnBg};color:\${surf.primaryBtnText};">Download PNG</button>
           <button id="cpBtn" type="button" class="rounded-[6px] border px-3 py-1.5 text-xs font-medium hover:opacity-85 cursor-pointer" style="background:\${surf.chromeBg};border-color:\${surf.chromeBorder};color:\${surf.chromeText};">Copy</button>
         \`;
+        document.getElementById("fmtStory").addEventListener("click", () => { cardFormat = "story"; renderPlate(); });
         document.getElementById("fmtPort").addEventListener("click", () => { cardFormat = "portrait"; renderPlate(); });
         document.getElementById("fmtLand").addEventListener("click", () => { cardFormat = "landscape"; renderPlate(); });
         document.getElementById("dlBtn").addEventListener("click", (e) => {
