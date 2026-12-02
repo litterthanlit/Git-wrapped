@@ -27,12 +27,12 @@ Ask briefly only if unclear:
 
 ### Step 2: Run the local collector script
 
-Run the zero-dependency Node.js collector script bundled with this skill:
+Run the zero-dependency Node.js collector script bundled inside this skill's directory (`scripts/collect.mjs` relative to this `SKILL.md`):
 
 ```bash
-node skills/git-wrapped/scripts/collect.mjs \
+node <path-to-this-skill>/scripts/collect.mjs \
   --year 2026 \
-  --out public/wrapped.json
+  --out wrapped.json
 ```
 
 Useful flags:
@@ -62,11 +62,11 @@ Choose whichever viewing mode fits the user's environment:
 
 1. **Standalone zero-dependency HTML poster (works anywhere, no Next.js required)**:
    ```bash
-   node skills/git-wrapped/scripts/render.mjs \
-     --in public/wrapped.json \
+   node <path-to-this-skill>/scripts/render.mjs \
+     --in wrapped.json \
      --out git-wrapped-2026.html
    ```
-   Open the resulting `.html` file in a browser (or present it as an HTML artifact) to step through all 6 interactive Dark/Light plates and download a 2× PNG poster (`4:5` Portrait or `16:9` Wide).
+   Open the resulting `.html` file in a browser (or present it as an HTML artifact) to step through all 6 interactive plates across 4 collector editions (`Cobalt`, `Electric`, `Ember`, `Paper`) and download a 2× PNG poster (`9:16` Mobile Story, `4:5` Portrait, or `16:9` Wide).
 
 2. **Full Next.js viewer (when inside the `Git-wrapped` repository)**:
    ```bash

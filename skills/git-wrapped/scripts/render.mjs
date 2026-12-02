@@ -126,58 +126,58 @@ function buildHtml(data) {
     const MOOD_SURFACES = {
       cobalt: {
         pageBg: "#060608",
-        pageGlow: "radial-gradient(60% 50% at 50% 24%, rgba(9, 87, 253, 0.16) 0%, rgba(6, 6, 8, 0) 76%)",
+        pageGlow: "none",
         posterBg: "#0A0A0D",
-        posterGrad: "radial-gradient(80% 55% at 84% 20%, rgba(9, 87, 253, 0.22) 0%, rgba(9, 87, 253, 0) 62%), radial-gradient(65% 50% at 22% 40%, rgba(255, 107, 43, 0.10) 0%, rgba(255, 107, 43, 0) 58%), linear-gradient(180deg, #101015 0%, #09090B 100%)",
+        posterGrad: "none",
         posterBorder: "rgba(255, 255, 255, 0.10)",
         fg: "#FAFAFA", muted: "#A1A1AA", subtle: "#71717A", accentText: "#38BDF8",
         chromeBg: "rgba(255, 255, 255, 0.05)", chromeBorder: "rgba(255, 255, 255, 0.11)", chromeText: "#E4E4E7",
         primaryBtnBg: "#FAFAFA", primaryBtnText: "#09090B",
-        shadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0,0,0,0.85)"
+        shadow: "none"
       },
       ember: {
         pageBg: "#070709",
-        pageGlow: "radial-gradient(60% 50% at 50% 44%, rgba(255, 68, 34, 0.15) 0%, rgba(7, 7, 9, 0) 76%)",
+        pageGlow: "none",
         posterBg: "#0B0B0E",
-        posterGrad: "radial-gradient(80% 55% at 50% 64%, rgba(255, 68, 34, 0.16) 0%, rgba(244, 63, 94, 0.06) 44%, rgba(11, 11, 14, 0) 72%), linear-gradient(180deg, #111115 0%, #09090B 100%)",
+        posterGrad: "none",
         posterBorder: "rgba(255, 255, 255, 0.10)",
         fg: "#FAFAFA", muted: "#A1A1AA", subtle: "#71717A", accentText: "#FB923C",
         chromeBg: "rgba(255, 255, 255, 0.05)", chromeBorder: "rgba(255, 255, 255, 0.11)", chromeText: "#E4E4E7",
         primaryBtnBg: "#FF5A1F", primaryBtnText: "#09090B",
-        shadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0,0,0,0.85)"
+        shadow: "none"
       },
       electric: {
         pageBg: "#04164D",
-        pageGlow: "radial-gradient(70% 60% at 50% 30%, rgba(9, 87, 253, 0.45) 0%, rgba(4, 22, 77, 0) 78%)",
+        pageGlow: "none",
         posterBg: "#0957FD",
-        posterGrad: "radial-gradient(85% 60% at 82% 16%, rgba(96, 185, 255, 0.36) 0%, rgba(9, 87, 253, 0) 60%), linear-gradient(168deg, #1464FF 0%, #0957FD 54%, #053BBF 100%)",
+        posterGrad: "none",
         posterBorder: "rgba(255, 255, 255, 0.22)",
         fg: "#FFFFFF", muted: "rgba(255, 255, 255, 0.86)", subtle: "rgba(220, 236, 255, 0.72)", accentText: "#FEF08A",
         chromeBg: "rgba(255, 255, 255, 0.11)", chromeBorder: "rgba(255, 255, 255, 0.22)", chromeText: "#FFFFFF",
         primaryBtnBg: "#FFFFFF", primaryBtnText: "#063EC2",
-        shadow: "0 1px 0 rgba(255,255,255,0.28) inset, 0 28px 72px -20px rgba(2,14,56,0.8)"
+        shadow: "none"
       },
       paper: {
         pageBg: "#F4F4F5",
-        pageGlow: "radial-gradient(65% 55% at 50% 20%, rgba(255, 255, 255, 0.85) 0%, rgba(244, 244, 245, 0) 75%)",
+        pageGlow: "none",
         posterBg: "#FFFFFF",
-        posterGrad: "linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)",
+        posterGrad: "none",
         posterBorder: "rgba(9, 9, 11, 0.09)",
         fg: "#09090B", muted: "#52525B", subtle: "#71717A", accentText: "#0957FD",
         chromeBg: "#FFFFFF", chromeBorder: "rgba(9, 9, 11, 0.11)", chromeText: "#18181B",
         primaryBtnBg: "#09090B", primaryBtnText: "#FFFFFF",
-        shadow: "0 1px 2px rgba(9,9,11,0.04), 0 24px 60px -22px rgba(9,9,11,0.12)"
+        shadow: "none"
       },
       dusk: {
         pageBg: "#060608",
-        pageGlow: "radial-gradient(65% 55% at 46% 42%, rgba(9, 87, 253, 0.18) 0%, rgba(6, 6, 8, 0) 76%)",
+        pageGlow: "none",
         posterBg: "#0A0A0D",
-        posterGrad: "radial-gradient(75% 55% at 32% 48%, rgba(9, 87, 253, 0.14) 0%, rgba(10, 10, 13, 0) 64%), linear-gradient(180deg, #0F1015 0%, #09090B 100%)",
+        posterGrad: "none",
         posterBorder: "rgba(255, 255, 255, 0.10)",
         fg: "#FAFAFA", muted: "#A1A1AA", subtle: "#71717A", accentText: "#38BDF8",
         chromeBg: "rgba(255, 255, 255, 0.05)", chromeBorder: "rgba(255, 255, 255, 0.11)", chromeText: "#E4E4E7",
         primaryBtnBg: "#FAFAFA", primaryBtnText: "#09090B",
-        shadow: "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0,0,0,0.85)"
+        shadow: "none"
       }
     };
 
@@ -312,17 +312,11 @@ function buildHtml(data) {
 
     function currentMood() { return index === PLATES.length - 1 ? edition : PLATES[index].mood; }
 
-    function drawBlock(ctx, x, y, w, h, r, scale, bg, fg, text, glow, bevel) {
+    function drawBlock(ctx, x, y, w, h, r, scale, bg, fg, text) {
       if (scale <= 0.02) return;
       const sw = w * scale, sh = h * scale, ox = x + (w - sw) * 0.5, oy = y + (h - sh) * 0.5;
       const rad = Math.min(r, sw * 0.5, sh * 0.5);
-      ctx.save();
-      if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 14; }
-      ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(ox, oy, sw, sh, rad); ctx.fill(); ctx.restore();
-      if (bevel && scale > 0.6) {
-        ctx.save(); ctx.fillStyle = "rgba(255,255,255,0.2)";
-        ctx.beginPath(); ctx.roundRect(ox + 1.5, oy + 1, Math.max(0, sw - 3), Math.min(2.5, sh * 0.14), 2); ctx.fill(); ctx.restore();
-      }
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(ox, oy, sw, sh, rad); ctx.fill();
       if (text && fg && scale > 0.72) { ctx.fillStyle = fg; ctx.fillText(text, x + w * 0.5, y + h * 0.5 + 0.5); }
     }
 
@@ -465,12 +459,6 @@ function buildHtml(data) {
         const tileH = (availH - gap * (rows - 1)) / rows, gridH = rows * tileH + (rows - 1) * gap;
         const topY = rect.y + topPad + (availH - gridH) * 0.5, baseY = topY + gridH, peakCol = DATA.calendar.peakMonth.monthIndex;
 
-        const peakX = rect.x + peakCol * (tileW + gap) + tileW * 0.5;
-        ctx.save();
-        const bgG = ctx.createLinearGradient(peakX, topY - 12, peakX, baseY);
-        bgG.addColorStop(0, "rgba(254,240,138,0.24)"); bgG.addColorStop(0.5, "rgba(255,255,255,0.14)"); bgG.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = bgG; ctx.beginPath(); ctx.roundRect(peakX - tileW * 0.72, topY - 8, tileW * 1.44, gridH + 10, 12); ctx.fill(); ctx.restore();
-
         const avgY = baseY - Math.pow(AVG_MONTH / maxM, 0.74) * gridH;
         ctx.save();
         ctx.strokeStyle = "rgba(255,255,255,0.34)"; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
@@ -598,13 +586,13 @@ function buildHtml(data) {
 
         const tracks = [
           peakBand === "mid"
-            ? { start: Math.max(7.6, Math.min(10.5, pkStart - 0.5)), end: Math.min(16.2, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            ? { start: Math.max(7.6, Math.min(10.5, pkStart - 0.5)), end: Math.min(16.2, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", isPeak: true }
             : { start: 9, end: 15, caption: \`9a–3p · \${fmtNum(midSum)} commits\`, title: "Day flow", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle },
           peakBand === "late"
-            ? { start: 0.4, end: 7.2, caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            ? { start: 0.4, end: 7.2, caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", isPeak: true }
             : { start: 0.4, end: 6.2, caption: \`12a–4a · \${fmtNum(lateSum)} commits\`, title: "Late night", bg: "#18181C", fg: "#F4F4F5", border: "rgba(255,255,255,0.14)", capCol: surf.subtle },
           peakBand === "eve"
-            ? { start: Math.min(16.2, pkStart), end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", glow: "rgba(9,87,253,0.48)", isPeak: true }
+            ? { start: Math.min(16.2, pkStart), end: Math.min(23.6, Math.max(pkEnd + 3.2, pkStart + 6.4)), caption: \`\${fmtHourShort(pkStart)}–\${fmtHourShort(pkEnd)} · \${fmtNum(pkSum)} commits · Peak\`, title: peakLabel, bg: "#0957FD", fg: "#FFFFFF", border: "rgba(96,165,250,0.55)", capCol: "#38BDF8", isPeak: true }
             : { start: 16.4, end: 23.2, caption: \`5p–9p · \${fmtNum(eveSum)} commits\`, title: "Evening", bg: "#FAFAFA", fg: "#09090B", border: "rgba(255,255,255,0.9)", capCol: surf.subtle }
         ];
 
@@ -628,9 +616,8 @@ function buildHtml(data) {
           }
           if (cEn > 0.05) {
             ctx.save(); ctx.globalAlpha = Math.min(1, cEn * 1.3);
-            if (tr.glow) { ctx.shadowColor = tr.glow; ctx.shadowBlur = isH ? 26 : 18; }
             ctx.fillStyle = tr.bg; ctx.beginPath(); ctx.roundRect(cardX, cardY, cardW, cardH, 6); ctx.fill();
-            ctx.shadowBlur = 0; ctx.strokeStyle = isH ? "#FFFFFF" : tr.border; ctx.lineWidth = isH ? 1.5 : 1; ctx.stroke();
+            ctx.strokeStyle = isH ? "#FFFFFF" : tr.border; ctx.lineWidth = isH ? 1.5 : 1; ctx.stroke();
             const ts = Math.max(15, Math.min(22, cardH * 0.4));
             ctx.font = \`600 \${ts.toFixed(1)}px \${SANS}\`; ctx.fillStyle = tr.fg; ctx.textAlign = "left"; ctx.textBaseline = "middle";
             ctx.fillText(tr.title, cardX + 14, cY + 0.5); ctx.restore();
@@ -665,19 +652,6 @@ function buildHtml(data) {
       const surf = MOOD_SURFACES[edition];
 
       ctx.fillStyle = surf.posterBg; ctx.fillRect(0, 0, w, h);
-      if (edition === "electric") {
-        const g = ctx.createLinearGradient(0, 0, w * 0.3, h);
-        g.addColorStop(0, "#1464FF"); g.addColorStop(0.55, "#0957FD"); g.addColorStop(1, "#053BBF");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      } else if (edition === "cobalt") {
-        const g1 = ctx.createRadialGradient(w * 0.8, h * 0.24, 20, w * 0.8, h * 0.24, w * 0.65);
-        g1.addColorStop(0, "rgba(9,87,253,0.24)"); g1.addColorStop(1, "rgba(9,87,253,0)"); ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
-        const g2 = ctx.createRadialGradient(w * 0.22, h * 0.42, 20, w * 0.22, h * 0.42, w * 0.52);
-        g2.addColorStop(0, "rgba(255,107,43,0.12)"); g2.addColorStop(1, "rgba(255,107,43,0)"); ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
-      } else if (edition === "ember") {
-        const g1 = ctx.createRadialGradient(w * 0.5, h * 0.56, 20, w * 0.5, h * 0.56, w * 0.68);
-        g1.addColorStop(0, "rgba(255,68,34,0.20)"); g1.addColorStop(0.5, "rgba(244,63,94,0.07)"); g1.addColorStop(1, "rgba(11,11,14,0)"); ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
-      }
       ctx.strokeStyle = surf.posterBorder; ctx.lineWidth = 1.5; ctx.strokeRect(20, 20, w - 40, h - 40);
 
       const stats = [

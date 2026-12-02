@@ -6,12 +6,24 @@ No OAuth apps. No third-party servers reading your private repositories. Run the
 
 ## What's inside
 
-- **Portable Agent Skill** ([`skills/git-wrapped/SKILL.md`](skills/git-wrapped/SKILL.md)) — Works with coding agents that support skills (Claude Code, Cursor, Codex, Antigravity) to collect your real stats, craft a grounded Shipper Archetype, and render your interactive Wrapped.
-- **Zero-dependency Collector** ([`skills/git-wrapped/scripts/collect.mjs`](skills/git-wrapped/scripts/collect.mjs)) — Combines GitHub GraphQL contributions via `gh` CLI with optional local git repository scanning (`--repos`) for private repos, hourly shipping clocks, and commit style.
-- **Zero-dependency Standalone HTML Renderer** ([`skills/git-wrapped/scripts/render.mjs`](skills/git-wrapped/scripts/render.mjs)) — Turns any `wrapped.json` into a single self-contained interactive 6-plate HTML poster with offline 2× Canvas PNG export (`4:5` Portrait and `16:9` Wide).
-- **Next.js App** — Six calm, data-grounded chapters (Overview, Consistency & Streak, Monthly Momentum, Top Repos & Stack, Shipping Clock, and Printable Poster) in **Dark** and **Light** editions.
+- **Portable Agent Skill** ([`skills/git-wrapped/SKILL.md`](skills/git-wrapped/SKILL.md)) — Works with Claude Code, Cursor, Codex, Antigravity, and any agent supporting the Agent Skills spec.
+- **Zero-dependency Collector** ([`skills/git-wrapped/scripts/collect.mjs`](skills/git-wrapped/scripts/collect.mjs)) — Combines GitHub GraphQL contributions via `gh` CLI with optional local git repository scanning (`--repos`) for private repos, hourly shipping clocks, and line counts.
+- **Zero-dependency Standalone HTML Renderer** ([`skills/git-wrapped/scripts/render.mjs`](skills/git-wrapped/scripts/render.mjs)) — Turns any `wrapped.json` into a single self-contained interactive 6-plate HTML poster with offline 2× Canvas PNG export (`9:16` Mobile Story, `4:5` Portrait, and `16:9` Wide).
+- **Next.js App** — Six flat, editorial data plates (Overview, Consistency & Streak, Monthly Momentum, Top Repos & Stack, Horizontal 24h Timeline Tracks, and Printable Poster) across 4 Collector Editions (`Cobalt`, `Electric`, `Ember`, `Paper`).
 
-## Quick start
+## Install the Agent Skill (`git-wrapped`)
+
+```bash
+npx skills add litterthanlit/Git-wrapped
+```
+
+Then ask your coding agent:
+
+> "Generate my 2026 Git Wrapped"
+
+The agent will run the local collector, craft your personalized Shipper Archetype from your real stats, and render your interactive 6-plate Wrapped HTML poster locally.
+
+## Manual quick start
 
 ```bash
 # Option A: Next.js app
@@ -38,11 +50,3 @@ node skills/git-wrapped/scripts/collect.mjs --year 2026 --local-only --repos ~/c
 ```
 
 `public/wrapped.json` is gitignored by default so your personal data is never accidentally committed.
-
-## Using as an Agent Skill
-
-Point your agent to `skills/git-wrapped/SKILL.md` (or copy `skills/git-wrapped/` into your agent's skills directory) and ask:
-
-> "Generate my 2026 Git Wrapped"
-
-The agent will run the local collector, craft your personalized Shipper Archetype from your real stats, and generate your interactive 6-plate Wrapped poster.

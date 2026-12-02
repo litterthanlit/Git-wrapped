@@ -37,11 +37,9 @@ export interface MoodSurface {
 export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
   cobalt: {
     pageBg: "#060608",
-    pageGlow:
-      "radial-gradient(60% 50% at 50% 24%, rgba(9, 87, 253, 0.16) 0%, rgba(6, 6, 8, 0) 76%)",
+    pageGlow: "none",
     posterBg: "#0A0A0D",
-    posterGrad:
-      "radial-gradient(80% 55% at 84% 20%, rgba(9, 87, 253, 0.22) 0%, rgba(9, 87, 253, 0) 62%), radial-gradient(65% 50% at 22% 40%, rgba(255, 107, 43, 0.10) 0%, rgba(255, 107, 43, 0) 58%), linear-gradient(180deg, #101015 0%, #09090B 100%)",
+    posterGrad: "none",
     posterBorder: "rgba(255, 255, 255, 0.10)",
     fg: "#FAFAFA",
     muted: "#A1A1AA",
@@ -54,16 +52,13 @@ export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
     primaryBtnBg: "#FAFAFA",
     primaryBtnText: "#09090B",
     isLight: false,
-    shadow:
-      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
+    shadow: "none",
   },
   ember: {
     pageBg: "#070709",
-    pageGlow:
-      "radial-gradient(60% 50% at 50% 44%, rgba(255, 68, 34, 0.15) 0%, rgba(7, 7, 9, 0) 76%)",
+    pageGlow: "none",
     posterBg: "#0B0B0E",
-    posterGrad:
-      "radial-gradient(80% 55% at 50% 64%, rgba(255, 68, 34, 0.16) 0%, rgba(244, 63, 94, 0.06) 44%, rgba(11, 11, 14, 0) 72%), linear-gradient(180deg, #111115 0%, #09090B 100%)",
+    posterGrad: "none",
     posterBorder: "rgba(255, 255, 255, 0.10)",
     fg: "#FAFAFA",
     muted: "#A1A1AA",
@@ -76,16 +71,13 @@ export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
     primaryBtnBg: "#FF5A1F",
     primaryBtnText: "#09090B",
     isLight: false,
-    shadow:
-      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
+    shadow: "none",
   },
   electric: {
     pageBg: "#04164D",
-    pageGlow:
-      "radial-gradient(70% 60% at 50% 30%, rgba(9, 87, 253, 0.45) 0%, rgba(4, 22, 77, 0) 78%)",
+    pageGlow: "none",
     posterBg: "#0957FD",
-    posterGrad:
-      "radial-gradient(85% 60% at 82% 16%, rgba(96, 185, 255, 0.36) 0%, rgba(9, 87, 253, 0) 60%), linear-gradient(168deg, #1464FF 0%, #0957FD 54%, #053BBF 100%)",
+    posterGrad: "none",
     posterBorder: "rgba(255, 255, 255, 0.22)",
     fg: "#FFFFFF",
     muted: "rgba(255, 255, 255, 0.86)",
@@ -98,15 +90,13 @@ export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
     primaryBtnBg: "#FFFFFF",
     primaryBtnText: "#063EC2",
     isLight: false,
-    shadow:
-      "0 1px 0 rgba(255,255,255,0.28) inset, 0 28px 72px -20px rgba(2, 14, 56, 0.8)",
+    shadow: "none",
   },
   paper: {
     pageBg: "#F4F4F5",
-    pageGlow:
-      "radial-gradient(65% 55% at 50% 20%, rgba(255, 255, 255, 0.85) 0%, rgba(244, 244, 245, 0) 75%)",
+    pageGlow: "none",
     posterBg: "#FFFFFF",
-    posterGrad: "linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)",
+    posterGrad: "none",
     posterBorder: "rgba(9, 9, 11, 0.09)",
     fg: "#09090B",
     muted: "#52525B",
@@ -119,16 +109,13 @@ export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
     primaryBtnBg: "#09090B",
     primaryBtnText: "#FFFFFF",
     isLight: true,
-    shadow:
-      "0 1px 2px rgba(9, 9, 11, 0.04), 0 24px 60px -22px rgba(9, 9, 11, 0.12)",
+    shadow: "none",
   },
   dusk: {
     pageBg: "#060608",
-    pageGlow:
-      "radial-gradient(65% 55% at 46% 42%, rgba(9, 87, 253, 0.18) 0%, rgba(6, 6, 8, 0) 76%)",
+    pageGlow: "none",
     posterBg: "#0A0A0D",
-    posterGrad:
-      "radial-gradient(75% 55% at 32% 48%, rgba(9, 87, 253, 0.14) 0%, rgba(10, 10, 13, 0) 64%), linear-gradient(180deg, #0F1015 0%, #09090B 100%)",
+    posterGrad: "none",
     posterBorder: "rgba(255, 255, 255, 0.10)",
     fg: "#FAFAFA",
     muted: "#A1A1AA",
@@ -141,8 +128,7 @@ export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
     primaryBtnBg: "#FAFAFA",
     primaryBtnText: "#09090B",
     isLight: false,
-    shadow:
-      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
+    shadow: "none",
   },
 };
 
@@ -236,9 +222,7 @@ function drawBlock(
   scale: number,
   bg: string,
   fg?: string,
-  text?: string,
-  glowColor?: string,
-  highlightTop?: boolean
+  text?: string
 ) {
   if (scale <= 0.02) return;
   const sw = w * scale;
@@ -247,25 +231,10 @@ function drawBlock(
   const oy = y + (h - sh) * 0.5;
   const rad = Math.min(r, sw * 0.5, sh * 0.5);
 
-  ctx.save();
-  if (glowColor) {
-    ctx.shadowColor = glowColor;
-    ctx.shadowBlur = 14;
-  }
   ctx.fillStyle = bg;
   ctx.beginPath();
   ctx.roundRect(ox, oy, sw, sh, rad);
   ctx.fill();
-  ctx.restore();
-
-  if (highlightTop && scale > 0.6) {
-    ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
-    ctx.beginPath();
-    ctx.roundRect(ox + 1.5, oy + 1, Math.max(0, sw - 3), Math.min(2.5, sh * 0.14), 2);
-    ctx.fill();
-    ctx.restore();
-  }
 
   if (text && fg && scale > 0.72) {
     ctx.fillStyle = fg;
@@ -423,13 +392,11 @@ export function drawLittField(
 
         let bg: string;
         let fg: string;
-        let glow: string | undefined;
 
         if (isElectric) {
           if (isBlueBand) {
             bg = multiStopRgb([[147, 197, 253], [219, 234, 254], [255, 255, 255]], u);
             fg = "#063EC2";
-            if (col === peakCol && row === topR) glow = "rgba(255, 255, 255, 0.5)";
           } else if (isSpringPeak) {
             bg = multiStopRgb([[253, 224, 71], [254, 240, 138], [255, 251, 235]], u);
             fg = "#063EC2";
@@ -441,7 +408,6 @@ export function drawLittField(
           if (isBlueBand) {
             bg = multiStopRgb([[225, 29, 72], [255, 77, 28], [255, 158, 0], [254, 240, 138]], u);
             fg = u > 0.62 ? "#09090B" : "#FFFFFF";
-            if (col === peakCol && row === topR) glow = "rgba(255, 153, 0, 0.5)";
           } else if (isSpringPeak) {
             bg = multiStopRgb([[244, 63, 94], [251, 146, 60], [253, 224, 71]], u);
             fg = "#09090B";
@@ -464,11 +430,9 @@ export function drawLittField(
           if (isBlueBand) {
             bg = multiStopRgb([[15, 42, 118], [9, 87, 253], [56, 189, 248], [186, 230, 253]], u);
             fg = u > 0.68 ? "#071026" : "#FFFFFF";
-            if (col === peakCol && row === topR) glow = "rgba(56, 189, 248, 0.55)";
           } else if (isSpringPeak) {
             bg = multiStopRgb([[154, 52, 18], [234, 88, 12], [255, 128, 56], [254, 215, 170]], u);
             fg = u > 0.65 ? "#1A0B05" : "#FFFFFF";
-            if (col === 3 && row === topR) glow = "rgba(255, 107, 43, 0.42)";
           } else {
             bg = multiStopRgb([[28, 28, 34], [54, 54, 64], [108, 108, 122]], u);
             fg = "#FAFAFA";
@@ -490,9 +454,7 @@ export function drawLittField(
           enter,
           bg,
           fg,
-          anchorText,
-          glow,
-          !isPaper && (isBlueBand || isSpringPeak)
+          anchorText
         );
       }
 
@@ -585,10 +547,6 @@ export function drawLittField(
           u
         );
         const fg = u > 0.58 ? "#09090B" : "#FFFFFF";
-        const glow =
-          pulseBoost > 0.16 || i === lastStreakIdx
-            ? "rgba(255, 140, 30, 0.5)"
-            : undefined;
 
         let label: string | undefined;
         if (i === firstStreakIdx) {
@@ -596,7 +554,7 @@ export function drawLittField(
         } else if (i === lastStreakIdx) {
           label = `${data.totals.longestStreak.days}d`;
         }
-        drawBlock(ctx, x, y, tileW, tileH, r, enter, bg, fg, label, glow, true);
+        drawBlock(ctx, x, y, tileW, tileH, r, enter, bg, fg, label);
       } else if (b.isPeakDay) {
         const pulse = 0.5 + 0.5 * Math.sin(t * 2.8);
         ctx.save();
@@ -616,9 +574,7 @@ export function drawLittField(
           enter,
           "#FACC15",
           "#09090B",
-          String(data.calendar.peakDay.count),
-          "rgba(250, 204, 21, 0.55)",
-          true
+          String(data.calendar.peakDay.count)
         );
       } else {
         // Pure cool neutral zinc-slate — ZERO brown!
@@ -667,17 +623,6 @@ export function drawLittField(
     const baseY = topY + gridH;
 
     const peakCol = data.calendar.peakMonth.monthIndex;
-    const peakX = rect.x + peakCol * (tileW + gap) + tileW * 0.5;
-    ctx.save();
-    const beamGrad = ctx.createLinearGradient(peakX, topY - 12, peakX, baseY);
-    beamGrad.addColorStop(0, "rgba(254, 240, 138, 0.24)");
-    beamGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.14)");
-    beamGrad.addColorStop(1, "rgba(255, 255, 255, 0.0)");
-    ctx.fillStyle = beamGrad;
-    ctx.beginPath();
-    ctx.roundRect(peakX - tileW * 0.72, topY - 8, tileW * 1.44, gridH + 10, 12);
-    ctx.fill();
-    ctx.restore();
 
     const avgNorm = Math.pow(avgM / maxM, 0.74);
     const avgY = baseY - avgNorm * gridH;
@@ -728,14 +673,12 @@ export function drawLittField(
         const isTopBlock = k === countRows - 1;
         let bg: string;
         let fg: string;
-        let glow: string | undefined;
 
         if (isPeak) {
           bg = isTopBlock
             ? "#FEF08A"
             : multiStopRgb([[186, 230, 253], [240, 249, 255], [255, 255, 255]], u);
           fg = "#053BBF";
-          if (isTopBlock) glow = "rgba(254, 240, 138, 0.55)";
         } else if (m.count >= avgM) {
           bg = `rgba(255, 255, 255, ${(0.28 + u * 0.48).toFixed(2)})`;
           fg = "#063EC2";
@@ -755,9 +698,7 @@ export function drawLittField(
           enter,
           bg,
           fg,
-          showVal ? formatCompact(m.count) : undefined,
-          glow,
-          isPeak || isTopBlock
+          showVal ? formatCompact(m.count) : undefined
         );
       }
 
@@ -1011,7 +952,6 @@ export function drawLittField(
       fg: string;
       border: string;
       captionColor: string;
-      glow?: string;
       isPeak?: boolean;
     }> = [
       peakBand === "mid"
@@ -1024,7 +964,6 @@ export function drawLittField(
             fg: "#FFFFFF",
             border: "rgba(96, 165, 250, 0.55)",
             captionColor: "#38BDF8",
-            glow: "rgba(9, 87, 253, 0.48)",
             isPeak: true,
           }
         : {
@@ -1047,7 +986,6 @@ export function drawLittField(
             fg: "#FFFFFF",
             border: "rgba(96, 165, 250, 0.55)",
             captionColor: "#38BDF8",
-            glow: "rgba(9, 87, 253, 0.48)",
             isPeak: true,
           }
         : {
@@ -1070,7 +1008,6 @@ export function drawLittField(
             fg: "#FFFFFF",
             border: "rgba(96, 165, 250, 0.55)",
             captionColor: "#38BDF8",
-            glow: "rgba(9, 87, 253, 0.48)",
             isPeak: true,
           }
         : {
@@ -1131,16 +1068,11 @@ export function drawLittField(
       if (cardEnter > 0.05) {
         ctx.save();
         ctx.globalAlpha = Math.min(1, cardEnter * 1.3);
-        if (tr.glow) {
-          ctx.shadowColor = tr.glow;
-          ctx.shadowBlur = isHovCard ? 26 : 18;
-        }
         ctx.fillStyle = tr.bg;
         ctx.beginPath();
         ctx.roundRect(cardX, cardY, cardW, cardH, 6);
         ctx.fill();
 
-        ctx.shadowBlur = 0;
         ctx.strokeStyle = isHovCard ? "#FFFFFF" : tr.border;
         ctx.lineWidth = isHovCard ? 1.5 : 1;
         ctx.stroke();
@@ -1229,55 +1161,6 @@ export function renderFullPosterToCanvas(
 
   ctx.fillStyle = surf.posterBg;
   ctx.fillRect(0, 0, width, height);
-
-  if (edition === "electric") {
-    const g = ctx.createLinearGradient(0, 0, width * 0.3, height);
-    g.addColorStop(0, "#1464FF");
-    g.addColorStop(0.55, "#0957FD");
-    g.addColorStop(1, "#053BBF");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, width, height);
-  } else if (edition === "cobalt") {
-    const g1 = ctx.createRadialGradient(
-      width * 0.8,
-      height * 0.24,
-      20,
-      width * 0.8,
-      height * 0.24,
-      width * 0.65
-    );
-    g1.addColorStop(0, "rgba(9, 87, 253, 0.24)");
-    g1.addColorStop(1, "rgba(9, 87, 253, 0)");
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, width, height);
-
-    const g2 = ctx.createRadialGradient(
-      width * 0.22,
-      height * 0.42,
-      20,
-      width * 0.22,
-      height * 0.42,
-      width * 0.52
-    );
-    g2.addColorStop(0, "rgba(255, 107, 43, 0.12)");
-    g2.addColorStop(1, "rgba(255, 107, 43, 0)");
-    ctx.fillStyle = g2;
-    ctx.fillRect(0, 0, width, height);
-  } else if (edition === "ember") {
-    const g1 = ctx.createRadialGradient(
-      width * 0.5,
-      height * 0.56,
-      20,
-      width * 0.5,
-      height * 0.56,
-      width * 0.68
-    );
-    g1.addColorStop(0, "rgba(255, 68, 34, 0.20)");
-    g1.addColorStop(0.5, "rgba(244, 63, 94, 0.07)");
-    g1.addColorStop(1, "rgba(11, 11, 14, 0)");
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, width, height);
-  }
 
   ctx.strokeStyle = surf.posterBorder;
   ctx.lineWidth = 1.5;
