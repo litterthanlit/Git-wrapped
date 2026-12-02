@@ -644,7 +644,7 @@ function buildHtml(data) {
         drawLittField(ctx, "horizon", theme, 1.2, 2.0, { x: w * 0.46, y: pad + 36, w: w * 0.54 - pad, h: h - pad * 2 - 44 }, null);
 
         const leftW = w * 0.42 - pad;
-        let fs = 56; ctx.fillStyle = pal.fg; ctx.font = \`600 \${fs}px \${sans}\`;
+        let fs = 56; ctx.textAlign = "left"; ctx.fillStyle = pal.fg; ctx.font = \`600 \${fs}px \${sans}\`;
         while (ctx.measureText(DATA.personality.archetype).width > leftW && fs > 34) { fs -= 2; ctx.font = \`600 \${fs}px \${sans}\`; }
         ctx.textBaseline = "alphabetic"; ctx.fillText(DATA.personality.archetype, pad - 1, h - pad - 208);
 

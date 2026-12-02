@@ -870,6 +870,7 @@ export function renderFullPosterToCanvas(
 
     const leftW = width * 0.42 - pad;
     let fs = 56;
+    ctx.textAlign = "left";
     ctx.fillStyle = pal.fg;
     ctx.font = `600 ${fs}px ${sans}`;
     while (ctx.measureText(data.personality.archetype).width > leftW && fs > 34) {
