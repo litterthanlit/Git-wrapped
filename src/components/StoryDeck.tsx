@@ -357,6 +357,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
     }
   };
 
+  const isWide = isFinal && cardFormat === "landscape";
+  const shellWidth = isWide ? "max-w-[920px]" : "max-w-[560px]";
+
   return (
     <div
       className="min-h-dvh flex flex-col items-center justify-between px-4 sm:px-6 py-4 sm:py-5 transition-colors duration-500"
@@ -367,7 +370,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       }}
     >
       {/* Minimal Top Bar */}
-      <header className="w-full max-w-[560px] flex items-center justify-between gap-3">
+      <header
+        className={`w-full ${shellWidth} flex items-center justify-between gap-3 transition-[max-width] duration-400`}
+      >
         <button
           id="btn-brand-home"
           type="button"
@@ -375,12 +380,12 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           className="inline-flex items-baseline gap-2 text-left cursor-pointer"
         >
           <span
-            className="text-sm font-semibold tracking-[-0.02em]"
+            className="text-sm font-semibold tracking-[-0.025em]"
             style={{ color: surf.fg }}
           >
             Git Wrapped
           </span>
-          <span className="font-tabular text-xs" style={{ color: surf.subtle }}>
+          <span className="font-tabular text-xs font-medium" style={{ color: surf.subtle }}>
             {data.year}
           </span>
         </button>
@@ -390,7 +395,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             <div
               role="group"
               aria-label="Poster colorway"
-              className="inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 mr-0.5"
+              className="inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 mr-0.5"
               style={{
                 backgroundColor: surf.chromeBg,
                 borderColor: surf.chromeBorder,
@@ -426,7 +431,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             type="button"
             onClick={() => (playing ? stopReel() : startReel())}
             aria-pressed={playing}
-            className="rounded-[4px] border px-2.5 py-1 font-tabular text-xs transition-opacity hover:opacity-85 cursor-pointer"
+            className="rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
             style={{
               backgroundColor: surf.chromeBg,
               borderColor: surf.chromeBorder,
@@ -443,7 +448,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               stopReel();
               setSkillSheetOpen(true);
             }}
-            className="rounded-[4px] border px-2.5 py-1 font-tabular text-xs transition-opacity hover:opacity-85 cursor-pointer"
+            className="rounded-[6px] border px-2.5 py-1 text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer"
             style={{
               backgroundColor: surf.chromeBg,
               borderColor: surf.chromeBorder,
@@ -456,7 +461,9 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       </header>
 
       {/* Single Collectible Poster Surface */}
-      <main className="w-full max-w-[560px] my-auto py-3 flex flex-col">
+      <main
+        className={`w-full ${shellWidth} my-auto py-3 flex flex-col transition-[max-width] duration-400`}
+      >
         {/* 6-segment atmospheric rail */}
         <nav
           aria-label="Story chapters"
@@ -476,7 +483,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
                 className="py-1.5 -my-1 cursor-pointer"
               >
                 <span
-                  className="block h-[2.5px] w-full rounded-full overflow-hidden"
+                  className="block h-[2px] w-full rounded-full overflow-hidden"
                   style={{ backgroundColor: surf.chromeBorder }}
                 >
                   <span
@@ -503,14 +510,18 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
           })}
         </nav>
 
-        {/* THE POSTER — Distinct curated color world & kinetic visualization per chapter */}
+        {/* THE POSTER — supports live 4:5 Portrait AND true 16:9 Widescreen on Plate 6 */}
         <section
           aria-roledescription="slide"
           aria-label={`0${index + 1} of 0${plates.length}: ${plate.label}`}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onWheel={playing ? stopReel : undefined}
-          className="relative overflow-hidden rounded-[10px] border min-h-[550px] sm:min-h-0 sm:aspect-[4/5] w-full flex flex-col justify-between p-5 sm:p-7 transition-all duration-500"
+          className={`relative overflow-hidden rounded-[12px] border w-full flex flex-col justify-between p-5 sm:p-7 transition-all duration-500 ${
+            isWide
+              ? "min-h-[420px] sm:min-h-0 sm:aspect-[16/9]"
+              : "min-h-[550px] sm:min-h-0 sm:aspect-[4/5]"
+          }`}
           style={{
             backgroundColor: surf.posterBg,
             backgroundImage: surf.posterGrad,
@@ -525,7 +536,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             className="flex items-baseline justify-between gap-4 anim-arrive"
           >
             <span
-              className="font-tabular text-xs font-medium truncate"
+              className="font-tabular text-xs font-medium tracking-[-0.01em] truncate"
               style={{ color: surf.muted }}
             >
               {plate.topLeft}
@@ -534,75 +545,134 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               className="font-tabular text-xs shrink-0 transition-colors"
               style={{
                 color: hoverReadout ? surf.fg : surf.subtle,
-                fontWeight: hoverReadout ? 600 : 400,
+                fontWeight: hoverReadout ? 600 : 500,
               }}
             >
               {hoverReadout ?? `0${index + 1} / 0${plates.length}`}
             </span>
           </div>
 
-          {/* Centerpiece: Expressive per-chapter visualization */}
-          <div className="flex-1 my-4 sm:my-5 min-h-[215px] flex items-center justify-center">
-            <SculptureCanvas
-              key={`field-${plate.id}-${activeMood}-${data.user.login}`}
-              kind={plate.field}
-              data={data}
-              theme={activeMood}
-              ariaLabel={plate.fieldLabel}
-              onHoverChange={setHoverReadout}
-            />
-          </div>
+          {isWide ? (
+            /* True 16:9 Widescreen 2-column editorial layout */
+            <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-3 min-h-0">
+              <div
+                key={`foot-wide-${plate.id}`}
+                className="md:col-span-5 flex flex-col justify-end h-full pb-1"
+              >
+                <h1
+                  className="font-display anim-arrive break-words"
+                  style={{
+                    color: surf.fg,
+                    fontSize: "clamp(2rem, 3.8vw, 3rem)",
+                  }}
+                >
+                  {plate.headline}
+                </h1>
+                <p
+                  className="mt-3 text-[15px] sm:text-[16px] leading-[1.45] tracking-[-0.015em] anim-arrive-delay"
+                  style={{ color: surf.muted }}
+                >
+                  {plate.line}
+                </p>
+                <dl
+                  className="mt-5 pt-4 border-t grid grid-cols-2 gap-x-4 gap-y-3 anim-arrive-delay"
+                  style={{ borderColor: surf.posterBorder }}
+                >
+                  {plate.stats.map((st) => (
+                    <div key={st.label} className="min-w-0">
+                      <dt
+                        className="text-[11px] font-medium truncate"
+                        style={{ color: surf.subtle }}
+                      >
+                        {st.label}
+                      </dt>
+                      <dd
+                        className="mt-0.5 font-tabular text-[15px] font-semibold tracking-[-0.02em] truncate"
+                        style={{ color: st.accent ? surf.accentText : surf.fg }}
+                      >
+                        {st.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="md:col-span-7 h-full min-h-[240px] flex items-center justify-center">
+                <SculptureCanvas
+                  key={`field-wide-${plate.id}-${activeMood}-${data.user.login}`}
+                  kind={plate.field}
+                  data={data}
+                  theme={activeMood}
+                  ariaLabel={plate.fieldLabel}
+                  onHoverChange={setHoverReadout}
+                />
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Centerpiece: Expressive per-chapter visualization */}
+              <div className="flex-1 my-4 sm:my-5 min-h-[225px] flex items-center justify-center">
+                <SculptureCanvas
+                  key={`field-${plate.id}-${activeMood}-${data.user.login}`}
+                  kind={plate.field}
+                  data={data}
+                  theme={activeMood}
+                  ariaLabel={plate.fieldLabel}
+                  onHoverChange={setHoverReadout}
+                />
+              </div>
 
-          {/* Readable Headline + Generous Description + Scannable Metric Strip */}
-          <div key={`foot-${plate.id}`} className="pt-1">
-            <h1
-              className="font-display anim-arrive break-words"
-              style={{
-                color: surf.fg,
-                fontSize:
-                  plate.headline.length > 14
-                    ? "clamp(1.85rem, 5.4vw, 2.75rem)"
-                    : "clamp(2.3rem, 6.8vw, 3.35rem)",
-              }}
-            >
-              {plate.countUpValue !== undefined ? (
-                <CountUp value={plate.countUpValue} durationMs={740} />
-              ) : (
-                plate.headline
-              )}
-            </h1>
+              {/* Readable Headline + Generous Description + Scannable Metric Strip */}
+              <div key={`foot-${plate.id}`} className="pt-1">
+                <h1
+                  className="font-display anim-arrive break-words"
+                  style={{
+                    color: surf.fg,
+                    fontSize:
+                      plate.headline.length > 14
+                        ? "clamp(1.85rem, 5.4vw, 2.75rem)"
+                        : "clamp(2.3rem, 6.8vw, 3.35rem)",
+                  }}
+                >
+                  {plate.countUpValue !== undefined ? (
+                    <CountUp value={plate.countUpValue} durationMs={740} />
+                  ) : (
+                    plate.headline
+                  )}
+                </h1>
 
-            <p
-              className="mt-2.5 text-[15px] sm:text-[16.5px] leading-[1.45] tracking-[-0.012em] max-w-[42ch] anim-arrive-delay"
-              style={{ color: surf.muted }}
-            >
-              {plate.line}
-            </p>
+                <p
+                  className="mt-2.5 text-[15px] sm:text-[16.5px] leading-[1.45] tracking-[-0.015em] max-w-[42ch] anim-arrive-delay"
+                  style={{ color: surf.muted }}
+                >
+                  {plate.line}
+                </p>
 
-            <dl
-              className={`mt-4 pt-3.5 border-t grid gap-3 anim-arrive-delay ${
-                plate.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
-              }`}
-              style={{ borderColor: surf.posterBorder }}
-            >
-              {plate.stats.map((st) => (
-                <div key={st.label} className="min-w-0">
-                  <dt
-                    className="font-tabular text-[11px] truncate"
-                    style={{ color: surf.subtle }}
-                  >
-                    {st.label}
-                  </dt>
-                  <dd
-                    className="mt-0.5 font-tabular text-[14px] sm:text-[15.5px] font-semibold tracking-[-0.02em] truncate"
-                    style={{ color: st.accent ? surf.accentText : surf.fg }}
-                  >
-                    {st.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+                <dl
+                  className={`mt-4 pt-3.5 border-t grid gap-3 anim-arrive-delay ${
+                    plate.stats.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
+                  }`}
+                  style={{ borderColor: surf.posterBorder }}
+                >
+                  {plate.stats.map((st) => (
+                    <div key={st.label} className="min-w-0">
+                      <dt
+                        className="text-[11.5px] font-medium truncate"
+                        style={{ color: surf.subtle }}
+                      >
+                        {st.label}
+                      </dt>
+                      <dd
+                        className="mt-0.5 font-tabular text-[14.5px] sm:text-[15.5px] font-semibold tracking-[-0.02em] truncate"
+                        style={{ color: st.accent ? surf.accentText : surf.fg }}
+                      >
+                        {st.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </>
+          )}
         </section>
 
         <div className="sr-only" aria-live="polite">
@@ -611,13 +681,15 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
       </main>
 
       {/* Quiet Bottom Strip */}
-      <footer className="w-full max-w-[560px] flex flex-wrap items-center justify-between gap-2 pt-1">
+      <footer
+        className={`w-full ${shellWidth} flex flex-wrap items-center justify-between gap-2 pt-1 transition-[max-width] duration-400`}
+      >
         <button
           id="btn-prev-slide"
           type="button"
           onClick={goPrev}
           disabled={index === 0}
-          className="inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-tabular text-xs transition-opacity hover:opacity-85 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-85 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
           style={{
             backgroundColor: surf.chromeBg,
             borderColor: surf.chromeBorder,
@@ -630,26 +702,42 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
 
         {isFinal ? (
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              id="btn-format-toggle"
-              type="button"
-              onClick={() =>
-                setCardFormat((f) => (f === "portrait" ? "landscape" : "portrait"))
-              }
-              className="rounded-[4px] border px-2.5 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+            {/* Crisp Vercel segmented 4:5 / 16:9 ratio toggle */}
+            <div
+              role="group"
+              aria-label="Poster aspect ratio"
+              className="inline-flex items-center rounded-[6px] border p-0.5"
               style={{
                 backgroundColor: surf.chromeBg,
                 borderColor: surf.chromeBorder,
-                color: surf.muted,
               }}
             >
-              {cardFormat === "portrait" ? "4:5" : "16:9"}
-            </button>
+              {(["portrait", "landscape"] as const).map((fmt) => {
+                const act = cardFormat === fmt;
+                return (
+                  <button
+                    key={fmt}
+                    id={`btn-format-${fmt}`}
+                    type="button"
+                    aria-pressed={act}
+                    onClick={() => setCardFormat(fmt)}
+                    className="rounded-[4px] px-2 py-1 font-tabular text-xs font-medium transition-colors cursor-pointer"
+                    style={{
+                      backgroundColor: act ? surf.primaryBtnBg : "transparent",
+                      color: act ? surf.primaryBtnText : surf.muted,
+                    }}
+                  >
+                    {fmt === "portrait" ? "4:5" : "16:9"}
+                  </button>
+                );
+              })}
+            </div>
+
             <button
               id="btn-download-png"
               type="button"
               onClick={handleDownloadPoster}
-              className="rounded-[4px] px-3.5 py-1.5 font-tabular text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+              className="rounded-[6px] px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
               style={{
                 backgroundColor: surf.primaryBtnBg,
                 color: surf.primaryBtnText,
@@ -661,7 +749,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
               id="btn-copy-recap"
               type="button"
               onClick={handleCopyRecap}
-              className="rounded-[4px] border px-3 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+              className="rounded-[6px] border px-3 py-1.5 text-xs font-medium hover:opacity-85 cursor-pointer"
               style={{
                 backgroundColor: surf.chromeBg,
                 borderColor: surf.chromeBorder,
@@ -672,7 +760,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             </button>
           </div>
         ) : (
-          <span className="font-tabular text-xs" style={{ color: surf.subtle }}>
+          <span className="text-xs font-medium" style={{ color: surf.subtle }}>
             {plate.label}
           </span>
         )}
@@ -682,7 +770,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             id="btn-restart-slide"
             type="button"
             onClick={() => goTo(0)}
-            className="rounded-[4px] border px-3 py-1.5 font-tabular text-xs hover:opacity-85 cursor-pointer"
+            className="rounded-[6px] border px-3 py-1.5 text-xs font-medium hover:opacity-85 cursor-pointer"
             style={{
               backgroundColor: surf.chromeBg,
               borderColor: surf.chromeBorder,
@@ -696,7 +784,7 @@ export function StoryDeck({ initialData, localArchive }: StoryDeckProps) {
             id="btn-next-slide"
             type="button"
             onClick={goNext}
-            className="inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 font-tabular text-xs font-semibold hover:opacity-90 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-[6px] px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 cursor-pointer"
             style={{
               backgroundColor: surf.primaryBtnBg,
               color: surf.primaryBtnText,

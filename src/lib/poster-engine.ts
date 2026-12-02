@@ -36,114 +36,113 @@ export interface MoodSurface {
 
 export const MOOD_SURFACES: Record<PosterMood, MoodSurface> = {
   cobalt: {
-    pageBg: "#07070A",
+    pageBg: "#060608",
     pageGlow:
-      "radial-gradient(68% 55% at 50% 30%, rgba(9, 87, 253, 0.22) 0%, rgba(255, 107, 43, 0.08) 45%, rgba(7, 7, 10, 0) 78%)",
-    posterBg: "#0C0D12",
+      "radial-gradient(60% 50% at 50% 24%, rgba(9, 87, 253, 0.16) 0%, rgba(6, 6, 8, 0) 76%)",
+    posterBg: "#0A0A0D",
     posterGrad:
-      "radial-gradient(85% 60% at 82% 24%, rgba(9, 87, 253, 0.28) 0%, rgba(9, 87, 253, 0) 64%), radial-gradient(70% 55% at 20% 42%, rgba(255, 107, 43, 0.14) 0%, rgba(255, 107, 43, 0) 62%), linear-gradient(180deg, #10121A 0%, #0A0B0F 100%)",
-    posterBorder: "rgba(255, 255, 255, 0.11)",
-    fg: "#FAFAF9",
-    muted: "#C4C8D4",
-    subtle: "#7D8598",
+      "radial-gradient(80% 55% at 84% 20%, rgba(9, 87, 253, 0.22) 0%, rgba(9, 87, 253, 0) 62%), radial-gradient(65% 50% at 22% 40%, rgba(255, 107, 43, 0.10) 0%, rgba(255, 107, 43, 0) 58%), linear-gradient(180deg, #101015 0%, #09090B 100%)",
+    posterBorder: "rgba(255, 255, 255, 0.10)",
+    fg: "#FAFAFA",
+    muted: "#A1A1AA",
+    subtle: "#71717A",
     accent: "#38BDF8",
     accentText: "#38BDF8",
-    chromeBg: "rgba(255, 255, 255, 0.06)",
-    chromeBorder: "rgba(255, 255, 255, 0.12)",
-    chromeText: "#E4E6EE",
-    primaryBtnBg: "#FAFAF9",
-    primaryBtnText: "#0A0B0F",
+    chromeBg: "rgba(255, 255, 255, 0.05)",
+    chromeBorder: "rgba(255, 255, 255, 0.11)",
+    chromeText: "#E4E4E7",
+    primaryBtnBg: "#FAFAFA",
+    primaryBtnText: "#09090B",
     isLight: false,
     shadow:
-      "0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 84px -24px rgba(0, 0, 0, 0.9), 0 0 64px -24px rgba(9, 87, 253, 0.35)",
+      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
   },
   ember: {
-    pageBg: "#0A0706",
+    pageBg: "#070709",
     pageGlow:
-      "radial-gradient(68% 55% at 50% 45%, rgba(255, 77, 28, 0.22) 0%, rgba(255, 46, 99, 0.1) 46%, rgba(10, 7, 6, 0) 78%)",
-    posterBg: "#110C0A",
+      "radial-gradient(60% 50% at 50% 44%, rgba(255, 68, 34, 0.15) 0%, rgba(7, 7, 9, 0) 76%)",
+    posterBg: "#0B0B0E",
     posterGrad:
-      "radial-gradient(85% 60% at 50% 62%, rgba(255, 77, 28, 0.24) 0%, rgba(255, 46, 99, 0.08) 46%, rgba(17, 12, 10, 0) 74%), linear-gradient(180deg, #150F0D 0%, #0D0908 100%)",
-    posterBorder: "rgba(255, 184, 140, 0.14)",
-    fg: "#FFFBF7",
-    muted: "#D4C2B8",
-    subtle: "#927B70",
-    accent: "#FF6B2B",
-    accentText: "#FF8C42",
-    chromeBg: "rgba(255, 240, 230, 0.06)",
-    chromeBorder: "rgba(255, 200, 170, 0.14)",
-    chromeText: "#F2E6DF",
-    primaryBtnBg: "#FF6B2B",
-    primaryBtnText: "#0D0908",
+      "radial-gradient(80% 55% at 50% 64%, rgba(255, 68, 34, 0.16) 0%, rgba(244, 63, 94, 0.06) 44%, rgba(11, 11, 14, 0) 72%), linear-gradient(180deg, #111115 0%, #09090B 100%)",
+    posterBorder: "rgba(255, 255, 255, 0.10)",
+    fg: "#FAFAFA",
+    muted: "#A1A1AA",
+    subtle: "#71717A",
+    accent: "#FF5A1F",
+    accentText: "#FB923C",
+    chromeBg: "rgba(255, 255, 255, 0.05)",
+    chromeBorder: "rgba(255, 255, 255, 0.11)",
+    chromeText: "#E4E4E7",
+    primaryBtnBg: "#FF5A1F",
+    primaryBtnText: "#09090B",
     isLight: false,
     shadow:
-      "0 1px 0 rgba(255,220,190,0.08) inset, 0 32px 84px -24px rgba(0, 0, 0, 0.9), 0 0 64px -24px rgba(255, 77, 28, 0.32)",
+      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
   },
   electric: {
-    pageBg: "#051B5C",
+    pageBg: "#04164D",
     pageGlow:
-      "radial-gradient(75% 65% at 50% 35%, rgba(9, 87, 253, 0.55) 0%, rgba(56, 189, 248, 0.18) 48%, rgba(5, 27, 92, 0) 80%)",
+      "radial-gradient(70% 60% at 50% 30%, rgba(9, 87, 253, 0.45) 0%, rgba(4, 22, 77, 0) 78%)",
     posterBg: "#0957FD",
     posterGrad:
-      "radial-gradient(90% 65% at 80% 18%, rgba(96, 185, 255, 0.45) 0%, rgba(9, 87, 253, 0) 62%), linear-gradient(165deg, #1464FF 0%, #0957FD 52%, #053BBF 100%)",
-    posterBorder: "rgba(255, 255, 255, 0.26)",
+      "radial-gradient(85% 60% at 82% 16%, rgba(96, 185, 255, 0.36) 0%, rgba(9, 87, 253, 0) 60%), linear-gradient(168deg, #1464FF 0%, #0957FD 54%, #053BBF 100%)",
+    posterBorder: "rgba(255, 255, 255, 0.22)",
     fg: "#FFFFFF",
     muted: "rgba(255, 255, 255, 0.86)",
     subtle: "rgba(220, 236, 255, 0.72)",
     accent: "#FEF08A",
     accentText: "#FEF08A",
-    chromeBg: "rgba(255, 255, 255, 0.12)",
+    chromeBg: "rgba(255, 255, 255, 0.11)",
     chromeBorder: "rgba(255, 255, 255, 0.22)",
     chromeText: "#FFFFFF",
     primaryBtnBg: "#FFFFFF",
     primaryBtnText: "#063EC2",
     isLight: false,
     shadow:
-      "0 1px 0 rgba(255,255,255,0.32) inset, 0 36px 90px -24px rgba(2, 16, 64, 0.85), 0 0 80px -20px rgba(9, 87, 253, 0.6)",
+      "0 1px 0 rgba(255,255,255,0.28) inset, 0 28px 72px -20px rgba(2, 14, 56, 0.8)",
   },
   paper: {
-    pageBg: "#EAE5DC",
+    pageBg: "#F4F4F5",
     pageGlow:
-      "radial-gradient(70% 60% at 50% 25%, rgba(255, 255, 255, 0.7) 0%, rgba(234, 229, 220, 0) 75%)",
-    posterBg: "#F7F4EE",
-    posterGrad:
-      "radial-gradient(85% 55% at 18% 12%, rgba(9, 87, 253, 0.06) 0%, rgba(247, 244, 238, 0) 58%), radial-gradient(70% 55% at 88% 82%, rgba(255, 77, 28, 0.06) 0%, rgba(247, 244, 238, 0) 60%), linear-gradient(180deg, #FAF8F4 0%, #F4F0E8 100%)",
-    posterBorder: "#DED8CE",
-    fg: "#11100E",
-    muted: "#4F4A44",
-    subtle: "#7F786E",
+      "radial-gradient(65% 55% at 50% 20%, rgba(255, 255, 255, 0.85) 0%, rgba(244, 244, 245, 0) 75%)",
+    posterBg: "#FFFFFF",
+    posterGrad: "linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%)",
+    posterBorder: "rgba(9, 9, 11, 0.09)",
+    fg: "#09090B",
+    muted: "#52525B",
+    subtle: "#71717A",
     accent: "#0957FD",
     accentText: "#0957FD",
     chromeBg: "#FFFFFF",
-    chromeBorder: "#D9D3C8",
-    chromeText: "#1A1815",
-    primaryBtnBg: "#11100E",
-    primaryBtnText: "#FAF8F4",
+    chromeBorder: "rgba(9, 9, 11, 0.11)",
+    chromeText: "#18181B",
+    primaryBtnBg: "#09090B",
+    primaryBtnText: "#FFFFFF",
     isLight: true,
     shadow:
-      "0 1px 0 rgba(255,255,255,0.9) inset, 0 28px 70px -24px rgba(17, 15, 13, 0.18), 0 2px 6px rgba(17,15,13,0.06)",
+      "0 1px 2px rgba(9, 9, 11, 0.04), 0 24px 60px -22px rgba(9, 9, 11, 0.12)",
   },
   dusk: {
-    pageBg: "#070814",
+    pageBg: "#060608",
     pageGlow:
-      "radial-gradient(68% 58% at 45% 42%, rgba(99, 102, 241, 0.24) 0%, rgba(255, 107, 43, 0.14) 50%, rgba(7, 8, 20, 0) 78%)",
-    posterBg: "#0B0D1D",
+      "radial-gradient(65% 55% at 46% 42%, rgba(9, 87, 253, 0.18) 0%, rgba(6, 6, 8, 0) 76%)",
+    posterBg: "#0A0A0D",
     posterGrad:
-      "radial-gradient(75% 60% at 24% 48%, rgba(255, 107, 43, 0.22) 0%, rgba(255, 107, 43, 0) 60%), radial-gradient(80% 60% at 78% 28%, rgba(99, 102, 241, 0.26) 0%, rgba(11, 13, 29, 0) 68%), linear-gradient(180deg, #10132B 0%, #090B17 100%)",
-    posterBorder: "rgba(180, 190, 255, 0.15)",
-    fg: "#F8FAFC",
-    muted: "#C4CBE0",
-    subtle: "#818AA8",
-    accent: "#FB923C",
-    accentText: "#FBBF24",
-    chromeBg: "rgba(255, 255, 255, 0.06)",
-    chromeBorder: "rgba(180, 190, 255, 0.15)",
-    chromeText: "#E6E9F5",
-    primaryBtnBg: "#FBBF24",
-    primaryBtnText: "#0B0D1D",
+      "radial-gradient(75% 55% at 32% 48%, rgba(9, 87, 253, 0.14) 0%, rgba(10, 10, 13, 0) 64%), linear-gradient(180deg, #0F1015 0%, #09090B 100%)",
+    posterBorder: "rgba(255, 255, 255, 0.10)",
+    fg: "#FAFAFA",
+    muted: "#A1A1AA",
+    subtle: "#71717A",
+    accent: "#38BDF8",
+    accentText: "#38BDF8",
+    chromeBg: "rgba(255, 255, 255, 0.05)",
+    chromeBorder: "rgba(255, 255, 255, 0.11)",
+    chromeText: "#E4E4E7",
+    primaryBtnBg: "#FAFAFA",
+    primaryBtnText: "#09090B",
     isLight: false,
     shadow:
-      "0 1px 0 rgba(200,210,255,0.08) inset, 0 32px 84px -24px rgba(0, 0, 0, 0.9), 0 0 64px -24px rgba(99, 102, 241, 0.35)",
+      "0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 64px -20px rgba(0, 0, 0, 0.85)",
   },
 };
 
@@ -251,7 +250,7 @@ function drawBlock(
   ctx.save();
   if (glowColor) {
     ctx.shadowColor = glowColor;
-    ctx.shadowBlur = 16;
+    ctx.shadowBlur = 14;
   }
   ctx.fillStyle = bg;
   ctx.beginPath();
@@ -259,12 +258,11 @@ function drawBlock(
   ctx.fill();
   ctx.restore();
 
-  // Crisp subtle top bevel sheen so blocks feel physical & sculptural
   if (highlightTop && scale > 0.6) {
     ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
     ctx.beginPath();
-    ctx.roundRect(ox + 1.5, oy + 1, Math.max(0, sw - 3), Math.min(3, sh * 0.16), 2);
+    ctx.roundRect(ox + 1.5, oy + 1, Math.max(0, sw - 3), Math.min(2.5, sh * 0.14), 2);
     ctx.fill();
     ctx.restore();
   }
@@ -281,19 +279,19 @@ function drawLegendSwatches(
   y: number,
   items: Array<{ color: string; label: string }>,
   textColor: string,
-  monoFont: string
+  fontFamily: string
 ) {
   ctx.save();
-  ctx.font = `500 10.5px ${monoFont}`;
+  ctx.font = `500 11px ${fontFamily}`;
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   let cx = x;
   for (const item of items) {
     ctx.fillStyle = item.color;
     ctx.beginPath();
-    ctx.roundRect(cx, y - 4, 8.5, 8.5, 2.5);
+    ctx.roundRect(cx, y - 4, 8, 8, 2.5);
     ctx.fill();
-    cx += 13.5;
+    cx += 13;
     ctx.fillStyle = textColor;
     ctx.fillText(item.label, cx, y + 0.5);
     cx += ctx.measureText(item.label).width + 16;
@@ -302,19 +300,61 @@ function drawLegendSwatches(
 }
 
 function formatHourShort(h: number): string {
-  if (h === 0) return "12a";
-  if (h === 12) return "12p";
-  return h < 12 ? `${h}a` : `${h - 12}p`;
+  const hr = ((h % 24) + 24) % 24;
+  if (hr === 0) return "12a";
+  if (hr === 12) return "12p";
+  return hr < 12 ? `${hr}a` : `${hr - 12}p`;
+}
+
+function formatHourClock(h: number): string {
+  const hr = ((h % 24) + 24) % 24;
+  if (hr === 0) return "12:00 AM";
+  if (hr === 12) return "12:00 PM";
+  return hr < 12 ? `${hr}:00 AM` : `${hr - 12}:00 PM`;
+}
+
+function drawCurvedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  cx: number,
+  cy: number,
+  radius: number,
+  midAngle: number,
+  color: string,
+  font: string
+) {
+  ctx.save();
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Flip bottom-half text so it stays upright & effortless to read
+  const normA = ((midAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const flip = normA > 0.08 && normA < Math.PI - 0.08;
+  const totalW = ctx.measureText(text).width;
+  const totalAng = totalW / radius;
+  let curAng = flip ? midAngle + totalAng * 0.5 : midAngle - totalAng * 0.5;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const cw = ctx.measureText(ch).width;
+    const step = cw / radius;
+    const a = flip ? curAng - step * 0.5 : curAng + step * 0.5;
+    ctx.save();
+    ctx.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+    ctx.rotate(flip ? a - Math.PI * 0.5 : a + Math.PI * 0.5);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    curAng += flip ? -step : step;
+  }
+  ctx.restore();
 }
 
 /**
- * Dynamic, colorful, editorial-grade kinetic visualization renderer.
- * Every chapter has its own unmistakable visual metaphor & curated color palette:
- * - horizon: Kinetic Solar-Amber -> Electric-Cobalt sculptural wave (adapts to all 4 collector editions)
- * - streak: Molten Thermal LED Matrix with travelling ember pulse & solar-gold peak halo
- * - months: Full-Bleed Electric Cobalt frosted glass monoliths + luminous peak spire
- * - repos: Swiss Gallery Paper multi-ink Braun-inspired repo tracks + vivid language bar
- * - hours: Kinetic 24-Hour Radial Dusk Clock with glowing sunset peak quadrant & radar sweep
+ * Vercel-polished, single-typeface (Inter) dynamic visualization renderer.
+ * Zero monospace, zero green/brown — pure modern editorial color palettes +
+ * precision 24-hour chronograph arc dial for shipping time.
  */
 export function drawLittField(
   ctx: CanvasRenderingContext2D,
@@ -327,12 +367,6 @@ export function drawLittField(
   pointer?: { x: number; y: number } | null
 ): string | null {
   const surf = MOOD_SURFACES[mood];
-  const monoFont =
-    (typeof document !== "undefined" &&
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--font-mono")
-        .trim()) ||
-    "ui-monospace, SFMono-Regular, Menlo, monospace";
   const sansFont =
     (typeof document !== "undefined" &&
       getComputedStyle(document.documentElement)
@@ -346,7 +380,7 @@ export function drawLittField(
   const tileW = (rect.w - gap * (cols - 1)) / cols;
   const r = 5;
 
-  const t = timeSec * 0.95; // expressive, living cadence
+  const t = timeSec * 0.95;
   let hoverReadout: string | null = null;
 
   if (kind === "horizon") {
@@ -358,7 +392,6 @@ export function drawLittField(
     const startY = rect.y + legendH + (availH - gridH) * 0.5;
     const baseY = startY + gridH;
 
-    // Palette adapts cleanly across all 4 Collector Editions (cobalt, electric, ember, paper)
     const isElectric = mood === "electric";
     const isEmber = mood === "ember";
     const isPaper = mood === "paper";
@@ -368,7 +401,7 @@ export function drawLittField(
       : isEmber
         ? "#FACC15"
         : isPaper
-          ? "#FF4D1C"
+          ? "#F43F5E"
           : "#FF6B2B";
     const streakSwatch = isElectric
       ? "#FFFFFF"
@@ -385,11 +418,11 @@ export function drawLittField(
         { color: streakSwatch, label: `Aug–Dec (${data.totals.longestStreak.days}d streak)` },
       ],
       surf.subtle,
-      monoFont
+      sansFont
     );
 
-    const fontSize = Math.max(8.5, Math.min(11, Math.min(tileH * 0.38, tileW * 0.28)));
-    ctx.font = `600 ${fontSize.toFixed(1)}px ${monoFont}`;
+    const fontSize = Math.max(9, Math.min(11.5, Math.min(tileH * 0.38, tileW * 0.29)));
+    ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -434,7 +467,7 @@ export function drawLittField(
           if (isBlueBand) {
             bg = multiStopRgb([[147, 197, 253], [219, 234, 254], [255, 255, 255]], u);
             fg = "#063EC2";
-            if (col === peakCol && row === topR) glow = "rgba(255, 255, 255, 0.55)";
+            if (col === peakCol && row === topR) glow = "rgba(255, 255, 255, 0.5)";
           } else if (isSpringPeak) {
             bg = multiStopRgb([[253, 224, 71], [254, 240, 138], [255, 251, 235]], u);
             fg = "#063EC2";
@@ -444,40 +477,39 @@ export function drawLittField(
           }
         } else if (isEmber) {
           if (isBlueBand) {
-            bg = multiStopRgb([[185, 28, 28], [255, 77, 28], [255, 168, 0], [254, 240, 138]], u);
-            fg = u > 0.62 ? "#110C0A" : "#FFFFFF";
-            if (col === peakCol && row === topR) glow = "rgba(255, 153, 0, 0.55)";
+            bg = multiStopRgb([[225, 29, 72], [255, 77, 28], [255, 158, 0], [254, 240, 138]], u);
+            fg = u > 0.62 ? "#09090B" : "#FFFFFF";
+            if (col === peakCol && row === topR) glow = "rgba(255, 153, 0, 0.5)";
           } else if (isSpringPeak) {
-            bg = multiStopRgb([[120, 53, 15], [245, 158, 11], [253, 224, 71]], u);
-            fg = "#110C0A";
+            bg = multiStopRgb([[244, 63, 94], [251, 146, 60], [253, 224, 71]], u);
+            fg = "#09090B";
           } else {
-            bg = multiStopRgb([[38, 28, 24], [68, 52, 46], [110, 88, 78]], u);
-            fg = "#FFFBF7";
+            bg = multiStopRgb([[28, 28, 34], [54, 54, 64], [100, 100, 114]], u);
+            fg = "#FAFAFA";
           }
         } else if (isPaper) {
           if (isBlueBand) {
             bg = multiStopRgb([[96, 165, 250], [9, 87, 253], [6, 56, 178]], u);
             fg = "#FFFFFF";
           } else if (isSpringPeak) {
-            bg = multiStopRgb([[253, 186, 116], [255, 77, 28], [217, 45, 0]], u);
+            bg = multiStopRgb([[251, 113, 133], [244, 63, 94], [190, 18, 60]], u);
             fg = "#FFFFFF";
           } else {
-            bg = multiStopRgb([[226, 220, 210], [186, 177, 164], [38, 35, 32]], u * 0.8);
-            fg = "#FAF8F4";
+            bg = multiStopRgb([[228, 228, 231], [161, 161, 170], [24, 24, 27]], u * 0.78);
+            fg = "#FAFAFA";
           }
         } else {
-          // Signature Cobalt Edition: Warm Solar Amber spring -> Electric Cobalt & Cyan crescendo
           if (isBlueBand) {
             bg = multiStopRgb([[15, 42, 118], [9, 87, 253], [56, 189, 248], [186, 230, 253]], u);
             fg = u > 0.68 ? "#071026" : "#FFFFFF";
-            if (col === peakCol && row === topR) glow = "rgba(56, 189, 248, 0.65)";
+            if (col === peakCol && row === topR) glow = "rgba(56, 189, 248, 0.55)";
           } else if (isSpringPeak) {
-            bg = multiStopRgb([[124, 45, 18], [234, 88, 12], [255, 128, 56], [254, 215, 170]], u);
+            bg = multiStopRgb([[154, 52, 18], [234, 88, 12], [255, 128, 56], [254, 215, 170]], u);
             fg = u > 0.65 ? "#1A0B05" : "#FFFFFF";
-            if (col === 3 && row === topR) glow = "rgba(255, 107, 43, 0.45)";
+            if (col === 3 && row === topR) glow = "rgba(255, 107, 43, 0.42)";
           } else {
-            bg = multiStopRgb([[30, 32, 42], [56, 60, 76], [116, 122, 144]], u);
-            fg = "#FAFAF9";
+            bg = multiStopRgb([[28, 28, 34], [54, 54, 64], [108, 108, 122]], u);
+            fg = "#FAFAFA";
           }
         }
 
@@ -502,13 +534,13 @@ export function drawLittField(
         );
       }
 
-      ctx.font = `600 10px ${monoFont}`;
+      ctx.font = `600 10.5px ${sansFont}`;
       ctx.fillStyle = col === peakCol || isHovCol ? surf.fg : surf.subtle;
       ctx.fillText(m.month.slice(0, 1), x + tileW * 0.5, baseY + 14);
-      ctx.font = `600 ${fontSize.toFixed(1)}px ${monoFont}`;
+      ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     }
   } else if (kind === "streak") {
-    // Molten Thermal LED Matrix: 96 chronological buckets + solar-gold peak + travelling ember ribbon
+    // Clean Zinc-Obsidian + Molten Crimson-Orange-Gold Thermal Matrix (ZERO brown!)
     const legendH = 22;
     const axisH = 22;
     const availH = Math.max(120, rect.h - legendH - axisH);
@@ -522,16 +554,16 @@ export function drawLittField(
       rect.x,
       rect.y + 8,
       [
-        { color: "#4E3E36", label: "Active" },
+        { color: "#3F3F46", label: "Active" },
         { color: "#FACC15", label: `Peak (${data.calendar.peakDay.count})` },
-        { color: "#FF4D1C", label: `${data.totals.longestStreak.days}d molten streak` },
+        { color: "#FF4D1C", label: `${data.totals.longestStreak.days}d streak` },
       ],
       surf.subtle,
-      monoFont
+      sansFont
     );
 
-    const fontSize = Math.max(8.5, Math.min(10.5, Math.min(tileH * 0.38, tileW * 0.27)));
-    ctx.font = `600 ${fontSize.toFixed(1)}px ${monoFont}`;
+    const fontSize = Math.max(9, Math.min(11, Math.min(tileH * 0.38, tileW * 0.28)));
+    ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -546,7 +578,7 @@ export function drawLittField(
       }
     }
     const streakLen = Math.max(1, lastStreakIdx - firstStreakIdx + 1);
-    const runnerPos = ((t * 5.2) % (streakLen + 8)) - 4; // travelling luminous ember pulse
+    const runnerPos = ((t * 5.2) % (streakLen + 8)) - 4;
 
     let hovIdx = -1;
     if (pointer) {
@@ -562,9 +594,8 @@ export function drawLittField(
       const x = rect.x + col * (tileW + gap);
       const y = startY + row * (tileH + gap);
 
-      // Subtle resting socket for zero-count days so the matrix feels like a precision instrument
       if (b.count === 0 && !b.inStreak) {
-        ctx.fillStyle = "rgba(255, 220, 200, 0.035)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
         ctx.beginPath();
         ctx.roundRect(x, y, tileW, tileH, r);
         ctx.fill();
@@ -581,7 +612,6 @@ export function drawLittField(
         const pulseBoost = Math.max(0, 1 - Math.abs(localIdx - runnerPos) / 3.2) * 0.36;
         const u = Math.min(1, 0.12 + streakProg * 0.72 + pulseBoost + (isHov ? 0.25 : 0));
 
-        // Thermal ribbon: Deep Crimson -> Signal Vermilion -> Hot Coral -> Amber -> Solar Gold
         const bg = multiStopRgb(
           [
             [225, 29, 72],
@@ -592,26 +622,23 @@ export function drawLittField(
           ],
           u
         );
-        const fg = u > 0.58 ? "#140A06" : "#FFFFFF";
+        const fg = u > 0.58 ? "#09090B" : "#FFFFFF";
         const glow =
           pulseBoost > 0.16 || i === lastStreakIdx
-            ? "rgba(255, 140, 30, 0.55)"
+            ? "rgba(255, 140, 30, 0.5)"
             : undefined;
 
         let label: string | undefined;
         if (i === firstStreakIdx) {
-          label = formatShortDate(data.totals.longestStreak.startDate)
-            .split(" ")[0]
-            .toUpperCase();
+          label = formatShortDate(data.totals.longestStreak.startDate).split(" ")[0];
         } else if (i === lastStreakIdx) {
           label = `${data.totals.longestStreak.days}d`;
         }
         drawBlock(ctx, x, y, tileW, tileH, r, enter, bg, fg, label, glow, true);
       } else if (b.isPeakDay) {
-        // Blazing Solar Gold peak day with subtle breathing halo
         const pulse = 0.5 + 0.5 * Math.sin(t * 2.8);
         ctx.save();
-        ctx.strokeStyle = `rgba(250, 204, 21, ${(0.25 + pulse * 0.45).toFixed(2)})`;
+        ctx.strokeStyle = `rgba(250, 204, 21, ${(0.28 + pulse * 0.45).toFixed(2)})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.roundRect(x - 2.5, y - 2.5, tileW + 5, tileH + 5, r + 2);
@@ -626,19 +653,20 @@ export function drawLittField(
           r,
           enter,
           "#FACC15",
-          "#140B05",
+          "#09090B",
           String(data.calendar.peakDay.count),
-          "rgba(250, 204, 21, 0.65)",
+          "rgba(250, 204, 21, 0.55)",
           true
         );
       } else {
-        const u = Math.max(0.08, Math.min(1, 0.15 + vol * 0.78 + (isHov ? 0.25 : 0)));
+        // Pure cool neutral zinc-slate — ZERO brown!
+        const u = Math.max(0.08, Math.min(1, 0.12 + vol * 0.78 + (isHov ? 0.25 : 0)));
         const bg = multiStopRgb(
           [
-            [42, 32, 28],
-            [74, 55, 47],
-            [126, 92, 76],
-            [180, 134, 108],
+            [28, 28, 33],
+            [48, 48, 56],
+            [82, 82, 92],
+            [138, 138, 152],
           ],
           u
         );
@@ -650,7 +678,7 @@ export function drawLittField(
       }
     }
 
-    ctx.font = `500 10px ${monoFont}`;
+    ctx.font = `500 10.5px ${sansFont}`;
     ctx.fillStyle = surf.subtle;
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
@@ -661,7 +689,7 @@ export function drawLittField(
     const lastDate = data.calendar.days[data.calendar.days.length - 1]?.date;
     ctx.fillText(lastDate ? formatShortDate(lastDate) : "Dec 31", rect.x + rect.w, baseY + 14);
   } else if (kind === "months") {
-    // Full-Bleed Electric Cobalt: frosted translucent glass pillars + blazing white November peak beam
+    // Full-Bleed Electric Cobalt: frosted glass pillars + blazing white November peak beam
     const months = data.calendar.monthlyTotals;
     const maxM = Math.max(1, ...months.map((m) => m.count));
     const avgM = Math.round(
@@ -676,7 +704,6 @@ export function drawLittField(
     const topY = rect.y + topPad + (availH - gridH) * 0.5;
     const baseY = topY + gridH;
 
-    // Soft vertical luminous beam behind Peak Month column
     const peakCol = data.calendar.peakMonth.monthIndex;
     const peakX = rect.x + peakCol * (tileW + gap) + tileW * 0.5;
     ctx.save();
@@ -690,7 +717,6 @@ export function drawLittField(
     ctx.fill();
     ctx.restore();
 
-    // Crisp white translucent average reference line
     const avgNorm = Math.pow(avgM / maxM, 0.74);
     const avgY = baseY - avgNorm * gridH;
     ctx.save();
@@ -702,15 +728,15 @@ export function drawLittField(
     ctx.lineTo(rect.x + rect.w, avgY);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = `600 10px ${monoFont}`;
-    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.font = `600 10.5px ${sansFont}`;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText(`avg ${formatNumber(avgM)}/mo`, rect.x, avgY - 4);
+    ctx.fillText(`Avg ${formatNumber(avgM)}/mo`, rect.x, avgY - 5);
     ctx.restore();
 
-    const fontSize = Math.max(8.5, Math.min(10.5, Math.min(tileH * 0.38, tileW * 0.28)));
-    ctx.font = `600 ${fontSize.toFixed(1)}px ${monoFont}`;
+    const fontSize = Math.max(9, Math.min(11, Math.min(tileH * 0.38, tileW * 0.29)));
+    ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
@@ -747,7 +773,7 @@ export function drawLittField(
             ? "#FEF08A"
             : multiStopRgb([[186, 230, 253], [240, 249, 255], [255, 255, 255]], u);
           fg = "#053BBF";
-          if (isTopBlock) glow = "rgba(254, 240, 138, 0.6)";
+          if (isTopBlock) glow = "rgba(254, 240, 138, 0.55)";
         } else if (m.count >= avgM) {
           bg = `rgba(255, 255, 255, ${(0.28 + u * 0.48).toFixed(2)})`;
           fg = "#063EC2";
@@ -773,13 +799,13 @@ export function drawLittField(
         );
       }
 
-      ctx.font = `600 10px ${monoFont}`;
-      ctx.fillStyle = isPeak ? "#FEF08A" : isHov ? "#FFFFFF" : "rgba(255, 255, 255, 0.65)";
+      ctx.font = `600 10.5px ${sansFont}`;
+      ctx.fillStyle = isPeak ? "#FEF08A" : isHov ? "#FFFFFF" : "rgba(255, 255, 255, 0.68)";
       ctx.fillText(m.month.slice(0, 1), x + tileW * 0.5, baseY + 14);
-      ctx.font = `600 ${fontSize.toFixed(1)}px ${monoFont}`;
+      ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     }
   } else if (kind === "repos") {
-    // Swiss Gallery Paper: Braun-inspired multi-ink repo tracks + vivid color-coded language bar
+    // Crisp Vercel White Gallery: Cobalt, Electric Violet, Sky Cyan, Hot Coral, Ink Zinc (ZERO green, ZERO brown!)
     const repos = data.topRepos.slice(0, 5);
     const maxC = Math.max(1, repos[0]?.commits || 1);
     const langs = data.languages.slice(0, 3);
@@ -802,16 +828,15 @@ export function drawLittField(
     const totalH = labelHead + repos.length * rowTileH + (repos.length - 1) * rowBlockGap;
     const startY = rect.y + Math.max(labelHead, (availH - totalH) * 0.5 + labelHead);
 
-    // Curated Swiss Graphic Print palette — one clean ink per repository
     const repoPalettes: Array<{
       stops: Array<[number, number, number]>;
       labelHex: string;
     }> = [
-      { stops: [[96, 165, 250], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // Cobalt
-      { stops: [[253, 164, 130], [255, 77, 28], [194, 42, 4]], labelHex: "#D9380E" }, // Vermilion
-      { stops: [[110, 231, 183], [0, 163, 108], [4, 120, 87]], labelHex: "#00875A" }, // Emerald
-      { stops: [[252, 211, 77], [229, 148, 0], [180, 105, 0]], labelHex: "#B87300" }, // Ochre Amber
-      { stops: [[140, 134, 126], [56, 52, 48], [23, 20, 18]], labelHex: "#4F4A44" }, // Ink Charcoal
+      { stops: [[96, 165, 250], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // Electric Cobalt
+      { stops: [[196, 181, 253], [124, 58, 237], [91, 33, 182]], labelHex: "#6D28D9" }, // Electric Violet
+      { stops: [[125, 211, 252], [14, 165, 233], [3, 105, 161]], labelHex: "#0284C7" }, // Cyan Sky
+      { stops: [[253, 164, 175], [244, 63, 94], [190, 18, 60]], labelHex: "#E11D48" }, // Hot Rose Coral
+      { stops: [[161, 161, 170], [63, 63, 70], [24, 24, 27]], labelHex: "#3F3F46" }, // Ink Zinc
     ];
 
     const hRow =
@@ -825,7 +850,7 @@ export function drawLittField(
           )
         : -1;
 
-    ctx.font = `600 11.5px ${monoFont}`;
+    ctx.font = `600 12px ${sansFont}`;
 
     for (let i = 0; i < repos.length; i++) {
       const repo = repos[i];
@@ -872,14 +897,14 @@ export function drawLittField(
       const totalShare = langs.reduce((s, l) => s + l.share, 0) || 1;
       const barEnter = easeOutCubic((enterSec - 0.24) / 0.5);
       let bx = rect.x;
-      const langColors = ["#0957FD", "#E59400", "#FF4D1C"];
+      const langColors = ["#0957FD", "#7C3AED", "#F43F5E"];
 
       langs.forEach((lang, idx) => {
         const segW = Math.max(
           10,
           (rect.w - segGap * (langs.length - 1)) * (lang.share / totalShare) * barEnter
         );
-        ctx.fillStyle = langColors[idx] ?? "#4F4A44";
+        ctx.fillStyle = langColors[idx] ?? "#3F3F46";
         ctx.beginPath();
         ctx.roundRect(bx, barY, segW, barH, 4);
         ctx.fill();
@@ -891,16 +916,17 @@ export function drawLittField(
         rect.x,
         barY + 21,
         langs.map((l, idx) => ({
-          color: langColors[idx] ?? "#4F4A44",
+          color: langColors[idx] ?? "#3F3F46",
           label: `${l.name} ${formatPercent(l.share)}`,
         })),
         surf.muted,
-        monoFont
+        sansFont
       );
     }
   } else if (kind === "hours") {
-    // KINETIC 24-HOUR RADIAL DUSK CLOCK!
-    // Unforgettable distinct visual metaphor: 24 glowing radial wedges around a twilight dial
+    // PRECISION CHRONOGRAPH 24H ARC DIAL (guided by Nick's watch-arc reference)
+    // Outer radial tick ring + concentric shipping session arc bands + soft blue peak sector +
+    // inner 24h hub + razor-sharp clock needle pointing through peak hour / cursor!
     const byHour = data.rhythm.byHour || Array(24).fill(0);
     const maxH = Math.max(1, ...byHour);
     let peakH = data.rhythm.peakHour;
@@ -908,162 +934,251 @@ export function drawLittField(
       if ((byHour[h] || 0) > (byHour[peakH] || 0)) peakH = h;
     }
 
+    // Find peak 3-hour window start
+    let peakWinStart = 17;
+    let peakWinSum = -1;
+    for (let h = 0; h < 24; h++) {
+      const s =
+        (byHour[h] || 0) + (byHour[(h + 1) % 24] || 0) + (byHour[(h + 2) % 24] || 0);
+      if (s > peakWinSum) {
+        peakWinSum = s;
+        peakWinStart = h;
+      }
+    }
+    const peakWinEnd = peakWinStart + 3;
+
     const cx = rect.x + rect.w * 0.5;
-    const cy = rect.y + rect.h * 0.52;
-    const maxR = Math.min(rect.w * 0.44, rect.h * 0.42);
-    const innerR = maxR * 0.36;
-    const outerSpan = maxR - innerR;
+    const cy = rect.y + rect.h * 0.51;
+    const outerR = Math.min(rect.w * 0.45, rect.h * 0.45);
+    const arcR = outerR * 0.78;
+    const arcThick = Math.max(15, outerR * 0.145);
+    const innerHubR = outerR * 0.34;
+    const hourToAngle = (h: number) => -Math.PI * 0.5 + (h / 24) * Math.PI * 2;
+    const dialEnter = easeOutCubic(enterSec / 0.65);
 
-    // Quiet inline legend at top-left
-    drawLegendSwatches(
-      ctx,
-      rect.x,
-      rect.y + 8,
-      [
-        { color: "#6366F1", label: "24h cadence" },
-        { color: "#FF6B2B", label: `Peak ${data.rhythm.peakWindowLabel.replace(" – ", "–")}` },
-      ],
-      surf.subtle,
-      monoFont
-    );
-
-    // Subtle concentric twilight guide rings
-    ctx.save();
-    [0.36, 0.68, 1.0].forEach((frac, idx) => {
-      ctx.strokeStyle =
-        idx === 0 ? "rgba(255, 255, 255, 0.14)" : "rgba(180, 195, 255, 0.08)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, maxR * frac, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    // Pointer hit-testing by polar angle
+    // Pointer hover angle -> live hour inspection
     let hovHour = -1;
+    let hovAngle = -1;
     if (pointer) {
       const dx = pointer.x - cx;
       const dy = pointer.y - cy;
       const dist = Math.hypot(dx, dy);
-      if (dist >= innerR * 0.7 && dist <= maxR * 1.18) {
-        let ang = Math.atan2(dy, dx) + Math.PI * 0.5; // 0 = top (12a)
-        if (ang < 0) ang += Math.PI * 2;
-        hovHour = Math.floor((ang / (Math.PI * 2)) * 24) % 24;
+      if (dist >= innerHubR * 0.5 && dist <= outerR * 1.15) {
+        const ang = Math.atan2(dy, dx);
+        hovAngle = ang;
+        let norm = ang + Math.PI * 0.5;
+        if (norm < 0) norm += Math.PI * 2;
+        hovHour = Math.floor((norm / (Math.PI * 2)) * 24) % 24;
+        hoverReadout = `${formatHourClock(hovHour)} · ${formatNumber(byHour[hovHour] || 0)} commits`;
       }
     }
 
-    // Subtle sweeping dusk radar beam
-    const sweepAngle = -Math.PI * 0.5 + ((t * 0.45) % 1) * Math.PI * 2;
+    // 1. Soft translucent Electric Cobalt highlight sector wedge behind Peak Window (reference hallmark!)
+    const pkA0 = hourToAngle(peakWinStart);
+    const pkA1 = hourToAngle(peakWinStart + (peakWinEnd - peakWinStart) * dialEnter);
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, maxR * 1.02, sweepAngle - 0.38, sweepAngle);
+    ctx.arc(cx, cy, outerR * 0.99, pkA0, pkA1);
+    ctx.arc(cx, cy, arcR - arcThick * 0.5, pkA1, pkA0, true);
     ctx.closePath();
-    const sweepGrad = ctx.createRadialGradient(cx, cy, innerR, cx, cy, maxR);
-    sweepGrad.addColorStop(0, "rgba(251, 146, 60, 0.0)");
-    sweepGrad.addColorStop(1, "rgba(251, 146, 60, 0.13)");
-    ctx.fillStyle = sweepGrad;
+    ctx.fillStyle = "rgba(9, 87, 253, 0.16)";
     ctx.fill();
     ctx.restore();
 
-    // Draw 24 radial rounded bars
-    const stepAng = (Math.PI * 2) / 24;
-    for (let h = 0; h < 24; h++) {
-      const count = byHour[h] || 0;
-      const angle = -Math.PI * 0.5 + h * stepAng;
-      const enter = easeOutCubic((enterSec - h * 0.022) / 0.52);
-      const norm = count === 0 ? 0.06 : Math.max(0.16, Math.pow(count / maxH, 0.72));
-      const breath = Math.sin(h * 0.55 - t * 1.6) * 0.04;
-      const barLen = outerSpan * Math.min(1.02, (norm + breath) * enter);
+    // 2. Crisp outer boundary hairline circle & 48 precision watch ticks
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+    ctx.stroke();
 
-      const distToPeak = Math.min(
-        Math.abs(h - peakH),
-        24 - Math.abs(h - peakH)
-      );
-      const isPeakBand = distToPeak <= 2 && count >= maxH * 0.28;
-      const isHov = h === hovHour;
+    for (let i = 0; i < 48; i++) {
+      const ang = -Math.PI * 0.5 + (i / 48) * Math.PI * 2;
+      const isMajor = i % 6 === 0; // every 3 hours
+      const isHour = i % 2 === 0;
+      const hIdx = Math.floor(i / 2);
+      const count = isHour ? byHour[hIdx] || 0 : 0;
+      const tickIn = isMajor
+        ? outerR - 8
+        : isHour
+          ? outerR - (4 + (count / maxH) * 5)
+          : outerR - 3;
 
-      if (isHov) {
-        hoverReadout = `${formatHourShort(h)}–${formatHourShort((h + 1) % 24)} · ${formatNumber(
-          count
-        )} commits`;
-      }
-
-      const barThickness = Math.max(5.5, Math.min(11, maxR * 0.072));
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-
-      let fill: string;
-      if (isPeakBand) {
-        const u = Math.min(1, norm + (isHov ? 0.25 : 0));
-        fill = multiStopRgb(
-          [
-            [234, 88, 12],
-            [255, 107, 43],
-            [251, 191, 36],
-            [254, 240, 138],
-          ],
-          u
-        );
-        if (h === peakH || isHov) {
-          ctx.shadowColor = "rgba(251, 146, 60, 0.75)";
-          ctx.shadowBlur = 16;
-        }
-      } else if (count === 0) {
-        fill = "rgba(129, 138, 168, 0.16)";
-      } else {
-        const u = Math.min(1, norm + (isHov ? 0.3 : 0));
-        fill = multiStopRgb(
-          [
-            [49, 46, 129],
-            [99, 102, 241],
-            [129, 140, 248],
-            [199, 210, 254],
-          ],
-          u
-        );
-      }
-
-      ctx.fillStyle = fill;
+      ctx.strokeStyle = isMajor
+        ? "rgba(255, 255, 255, 0.36)"
+        : count > maxH * 0.45
+          ? "rgba(56, 189, 248, 0.55)"
+          : "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = isMajor ? 1.5 : 1;
       ctx.beginPath();
-      ctx.roundRect(innerR + 3, -barThickness * 0.5, Math.max(4, barLen), barThickness, barThickness * 0.5);
-      ctx.fill();
-      ctx.restore();
+      ctx.moveTo(cx + Math.cos(ang) * tickIn, cy + Math.sin(ang) * tickIn);
+      ctx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
+      ctx.stroke();
     }
+    ctx.restore();
 
-    // Crisp cardinal clock labels around outer rim
-    const cardinals: Array<{ h: number; label: string; highlight?: boolean }> = [
-      { h: 0, label: "12a" },
-      { h: 6, label: "6a" },
-      { h: 12, label: "12p" },
-      { h: 18, label: "6p", highlight: true },
+    // 3. Outer ring perimeter labels (12a, 3a, 6a, 9a, 12p, 3p, 6p, 9p) in crisp Inter
+    ctx.save();
+    ctx.font = `500 10.5px ${sansFont}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const lblR = outerR - 18;
+    for (let h = 0; h < 24; h += 3) {
+      const ang = hourToAngle(h);
+      const inPeak = h >= peakWinStart && h <= peakWinEnd;
+      ctx.fillStyle = inPeak ? "#60A5FA" : "rgba(255, 255, 255, 0.48)";
+      ctx.fillText(formatHourShort(h), cx + Math.cos(ang) * lblR, cy + Math.sin(ang) * lblR);
+    }
+    ctx.restore();
+
+    // 4. Concentric shipping session arc bands (like watch calendar blocks!)
+    // Session A: Morning / Midday cadence (8a -> 4p) in crisp metallic graphite/silver
+    const sessions: Array<{
+      start: number;
+      end: number;
+      color: string;
+      textColor: string;
+      label: string;
+      glow?: string;
+    }> = [
+      {
+        start: 8,
+        end: 16,
+        color: "#27272A",
+        textColor: "#D4D4D8",
+        label: "Day flow",
+      },
+      {
+        start: 22,
+        end: 25.5,
+        color: "#1F1F24",
+        textColor: "#A1A1AA",
+        label: "Late night",
+      },
+      {
+        start: peakWinStart,
+        end: peakWinEnd,
+        color: "#0957FD",
+        textColor: "#FFFFFF",
+        label: `Peak · ${peakWinSum}`,
+        glow: "rgba(9, 87, 253, 0.55)",
+      },
     ];
-    ctx.font = `600 11px ${monoFont}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    const labelR = maxR + 17;
-    for (const c of cardinals) {
-      const ang = -Math.PI * 0.5 + c.h * stepAng;
-      ctx.fillStyle = c.highlight ? "#FBBF24" : surf.subtle;
-      ctx.fillText(c.label, cx + Math.cos(ang) * labelR, cy + Math.sin(ang) * labelR);
+
+    for (const s of sessions) {
+      const a0 = hourToAngle(s.start);
+      const a1 = hourToAngle(s.start + (s.end - s.start) * dialEnter);
+      ctx.save();
+      if (s.glow) {
+        ctx.shadowColor = s.glow;
+        ctx.shadowBlur = 18;
+      }
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = arcThick;
+      ctx.lineCap = "butt";
+      ctx.beginPath();
+      ctx.arc(cx, cy, arcR, a0, a1);
+      ctx.stroke();
+      ctx.restore();
+
+      // Radial boundary connector lines from inner hub to Peak arc edges (clean architectural reference touch)
+      if (s.glow && dialEnter > 0.5) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.36)";
+        ctx.lineWidth = 1.25;
+        [a0, a1].forEach((edgeA) => {
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(edgeA) * (innerHubR + 6), cy + Math.sin(edgeA) * (innerHubR + 6));
+          ctx.lineTo(cx + Math.cos(edgeA) * (arcR - arcThick * 0.5), cy + Math.sin(edgeA) * (arcR - arcThick * 0.5));
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
     }
 
-    // Center dial readout (shows hovered hour or peak hour live!)
-    const activeH = hovHour >= 0 ? hovHour : peakH;
-    const activeVal = byHour[activeH] || 0;
+    // 5. Inner subtle concentric 24h hub band
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.lineWidth = Math.max(10, outerR * 0.085);
+    ctx.beginPath();
+    ctx.arc(cx, cy, innerHubR, -Math.PI * 1.15, Math.PI * 0.15);
+    ctx.stroke();
+
+    ctx.font = `500 9px ${sansFont}`;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = surf.fg;
-    ctx.font = `600 ${Math.round(Math.max(18, innerR * 0.46))}px ${sansFont}`;
-    ctx.fillText(String(activeVal), cx, cy - 7);
-    ctx.fillStyle = hovHour >= 0 ? "#FBBF24" : surf.subtle;
-    ctx.font = `600 9.5px ${monoFont}`;
-    ctx.fillText(
-      hovHour >= 0 ? formatHourShort(activeH).toUpperCase() : "PEAK HR",
-      cx,
-      cy + 12
+    ctx.fillText("12a", cx, cy - innerHubR);
+    ctx.fillText("6a", cx + innerHubR, cy);
+    ctx.fillText("12p", cx, cy + innerHubR);
+    ctx.fillText("6p", cx - innerHubR, cy);
+    ctx.restore();
+
+    // 6. Razor-thin precision clock needle pointing from center to inner edge of outer ring
+    const gentleOsc = Math.sin(t * 0.9) * 0.05;
+    const needleAngle = hovHour >= 0 ? hovAngle : hourToAngle(peakH) + gentleOsc;
+    ctx.save();
+    ctx.strokeStyle = "#FAFAFA";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(needleAngle) * 12, cy - Math.sin(needleAngle) * 12);
+    ctx.lineTo(cx + Math.cos(needleAngle) * (arcR - arcThick * 0.5 - 2), cy + Math.sin(needleAngle) * (arcR - arcThick * 0.5 - 2));
+    ctx.stroke();
+
+    // Crisp outer indicator dot right outside the arc
+    ctx.fillStyle = "#38BDF8";
+    ctx.beginPath();
+    ctx.arc(
+      cx + Math.cos(needleAngle) * (arcR + arcThick * 0.5 + 4),
+      cy + Math.sin(needleAngle) * (arcR + arcThick * 0.5 + 4),
+      3,
+      0,
+      Math.PI * 2
     );
+    ctx.fill();
+
+    // Center hub jewel pin
+    ctx.fillStyle = "#FAFAFA";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#09090B";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Draw curved session labels on top so text is always crisp & unobstructed
+    if (dialEnter > 0.72) {
+      for (const s of sessions) {
+        const a0 = hourToAngle(s.start);
+        const a1 = hourToAngle(s.start + (s.end - s.start) * dialEnter);
+        drawCurvedText(
+          ctx,
+          s.label,
+          cx,
+          cy,
+          arcR,
+          (a0 + a1) * 0.5,
+          s.textColor,
+          `600 10.5px ${sansFont}`
+        );
+      }
+    }
+
+    // 7. Crisp center digital time pill above hub
+    const displayHour = hovHour >= 0 ? hovHour : peakH;
+    ctx.save();
+    ctx.font = `600 11.5px ${sansFont}`;
+    ctx.fillStyle = "#FAFAFA";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(formatHourClock(displayHour), cx, cy - innerHubR * 0.45);
+    ctx.font = `500 9.5px ${sansFont}`;
+    ctx.fillStyle = "#38BDF8";
+    ctx.fillText(`${byHour[displayHour] || 0} commits`, cx, cy + innerHubR * 0.48);
+    ctx.restore();
   }
 
   return hoverReadout;
@@ -1092,8 +1207,8 @@ function wrapText(
 }
 
 /**
- * Exports a collectible 2x high-DPI PNG poster in any of the 4 Collector Editions
- * (Cobalt, Electric, Ember, Paper) in 4:5 Portrait or 16:9 Wide.
+ * Exports a Vercel-polished 2x high-DPI PNG poster (single Inter typeface, zero mono)
+ * in any of the 4 Collector Editions (Cobalt, Electric, Ember, Paper) in 4:5 or 16:9.
  */
 export function renderFullPosterToCanvas(
   canvas: HTMLCanvasElement,
@@ -1102,7 +1217,7 @@ export function renderFullPosterToCanvas(
   format: CardFormat
 ) {
   const width = format === "portrait" ? 1080 : 1200;
-  const height = format === "portrait" ? 1350 : 630;
+  const height = format === "portrait" ? 1350 : 675; // true 16:9!
   const dpr = 2;
 
   canvas.width = width * dpr;
@@ -1119,15 +1234,8 @@ export function renderFullPosterToCanvas(
       getComputedStyle(document.documentElement)
         .getPropertyValue("--font-sans")
         .trim()) ||
-    "Inter, system-ui, -apple-system, sans-serif";
-  const mono =
-    (typeof document !== "undefined" &&
-      getComputedStyle(document.documentElement)
-        .getPropertyValue("--font-mono")
-        .trim()) ||
-    "ui-monospace, SFMono-Regular, monospace";
+    "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
 
-  // Rich editorial poster background + atmospheric radial glow
   ctx.fillStyle = surf.posterBg;
   ctx.fillRect(0, 0, width, height);
 
@@ -1139,28 +1247,43 @@ export function renderFullPosterToCanvas(
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, width, height);
   } else if (edition === "cobalt") {
-    const g1 = ctx.createRadialGradient(width * 0.8, height * 0.25, 20, width * 0.8, height * 0.25, width * 0.65);
-    g1.addColorStop(0, "rgba(9, 87, 253, 0.30)");
+    const g1 = ctx.createRadialGradient(
+      width * 0.8,
+      height * 0.24,
+      20,
+      width * 0.8,
+      height * 0.24,
+      width * 0.65
+    );
+    g1.addColorStop(0, "rgba(9, 87, 253, 0.24)");
     g1.addColorStop(1, "rgba(9, 87, 253, 0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, width, height);
 
-    const g2 = ctx.createRadialGradient(width * 0.22, height * 0.42, 20, width * 0.22, height * 0.42, width * 0.55);
-    g2.addColorStop(0, "rgba(255, 107, 43, 0.16)");
+    const g2 = ctx.createRadialGradient(
+      width * 0.22,
+      height * 0.42,
+      20,
+      width * 0.22,
+      height * 0.42,
+      width * 0.52
+    );
+    g2.addColorStop(0, "rgba(255, 107, 43, 0.12)");
     g2.addColorStop(1, "rgba(255, 107, 43, 0)");
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, width, height);
   } else if (edition === "ember") {
-    const g1 = ctx.createRadialGradient(width * 0.5, height * 0.55, 20, width * 0.5, height * 0.55, width * 0.7);
-    g1.addColorStop(0, "rgba(255, 77, 28, 0.28)");
-    g1.addColorStop(0.5, "rgba(255, 46, 99, 0.10)");
-    g1.addColorStop(1, "rgba(17, 12, 10, 0)");
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, width, height);
-  } else if (edition === "paper") {
-    const g1 = ctx.createRadialGradient(width * 0.18, height * 0.14, 20, width * 0.18, height * 0.14, width * 0.6);
-    g1.addColorStop(0, "rgba(9, 87, 253, 0.06)");
-    g1.addColorStop(1, "rgba(247, 244, 238, 0)");
+    const g1 = ctx.createRadialGradient(
+      width * 0.5,
+      height * 0.56,
+      20,
+      width * 0.5,
+      height * 0.56,
+      width * 0.68
+    );
+    g1.addColorStop(0, "rgba(255, 68, 34, 0.20)");
+    g1.addColorStop(0.5, "rgba(244, 63, 94, 0.07)");
+    g1.addColorStop(1, "rgba(11, 11, 14, 0)");
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, width, height);
   }
@@ -1188,8 +1311,8 @@ export function renderFullPosterToCanvas(
     ctx.fillText(`@${data.user.login}`, pad, pad);
 
     ctx.fillStyle = surf.subtle;
-    ctx.font = `500 20px ${mono}`;
-    const yearStr = `GIT WRAPPED ${data.year}`;
+    ctx.font = `500 20px ${sans}`;
+    const yearStr = `Git Wrapped ${data.year}`;
     ctx.fillText(yearStr, width - pad - ctx.measureText(yearStr).width, pad + 2);
 
     drawLittField(ctx, "horizon", data, edition, 1.2, 2.0, {
@@ -1235,11 +1358,11 @@ export function renderFullPosterToCanvas(
       ctx.fillText(st.val, sx, stripY + 24);
 
       ctx.fillStyle = surf.subtle;
-      ctx.font = `500 17px ${mono}`;
+      ctx.font = `500 17px ${sans}`;
       ctx.fillText(st.label, sx, stripY + 66);
     });
   } else {
-    const pad = 52;
+    const pad = 54;
     ctx.textBaseline = "top";
     ctx.textAlign = "left";
 
@@ -1247,19 +1370,19 @@ export function renderFullPosterToCanvas(
     ctx.font = `600 20px ${sans}`;
     ctx.fillText(`@${data.user.login}`, pad, pad);
     ctx.fillStyle = surf.subtle;
-    ctx.font = `500 18px ${mono}`;
-    const yearStr = `GIT WRAPPED ${data.year}`;
+    ctx.font = `500 18px ${sans}`;
+    const yearStr = `Git Wrapped ${data.year}`;
     ctx.fillText(yearStr, width - pad - ctx.measureText(yearStr).width, pad + 2);
 
     drawLittField(ctx, "horizon", data, edition, 1.2, 2.0, {
       x: width * 0.46,
-      y: pad + 36,
+      y: pad + 44,
       w: width * 0.54 - pad,
-      h: height - pad * 2 - 44,
+      h: height - pad * 2 - 52,
     });
 
-    const leftW = width * 0.42 - pad;
-    let fs = 56;
+    const leftW = width * 0.41 - pad;
+    let fs = 58;
     ctx.textAlign = "left";
     ctx.fillStyle = surf.fg;
     ctx.font = `600 ${fs}px ${sans}`;
@@ -1268,16 +1391,16 @@ export function renderFullPosterToCanvas(
       ctx.font = `600 ${fs}px ${sans}`;
     }
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(data.personality.archetype, pad - 1, height - pad - 208);
+    ctx.fillText(data.personality.archetype, pad - 1, height - pad - 224);
 
     ctx.textBaseline = "top";
     ctx.fillStyle = surf.muted;
     ctx.font = `400 21px ${sans}`;
     wrapText(ctx, data.personality.tagline, leftW, 3).forEach((l, i) =>
-      ctx.fillText(l, pad, height - pad - 190 + i * 30)
+      ctx.fillText(l, pad, height - pad - 204 + i * 30)
     );
 
-    const stripY = height - pad - 86;
+    const stripY = height - pad - 96;
     ctx.strokeStyle = surf.posterBorder;
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -1289,12 +1412,12 @@ export function renderFullPosterToCanvas(
     stats.slice(0, 2).forEach((st, i) => {
       const sx = pad + i * colW;
       ctx.fillStyle = st.accent ? surf.accentText : surf.fg;
-      ctx.font = `600 26px ${sans}`;
-      ctx.fillText(st.val, sx, stripY + 18);
+      ctx.font = `600 28px ${sans}`;
+      ctx.fillText(st.val, sx, stripY + 20);
 
       ctx.fillStyle = surf.subtle;
-      ctx.font = `500 14px ${mono}`;
-      ctx.fillText(st.label, sx, stripY + 54);
+      ctx.font = `500 15px ${sans}`;
+      ctx.fillText(st.label, sx, stripY + 58);
     });
 
     const range = formatDateRange(
@@ -1302,8 +1425,8 @@ export function renderFullPosterToCanvas(
       data.totals.longestStreak.endDate
     );
     ctx.fillStyle = surf.subtle;
-    ctx.font = `500 14px ${mono}`;
-    ctx.fillText(range, width - pad - ctx.measureText(range).width, height - pad - 14);
+    ctx.font = `500 14px ${sans}`;
+    ctx.fillText(range, width - pad - ctx.measureText(range).width, height - pad - 16);
   }
 
   ctx.restore();

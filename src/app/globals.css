@@ -1,93 +1,86 @@
 @import "tailwindcss";
 
 /*
- * litt.md token alignment — quiet monochrome + one earned blue (#0957fd)
- * Radii: 4px controls, 8px surfaces. Easing: cubic-bezier(0.23, 1, 0.32, 1).
+ * Single-typeface Vercel-grade precision tokens (Inter only + tabular-nums).
  */
 :root,
 [data-theme="dark"] {
-  --canvas: #0a0908;
-  --surface-1: #11100f;
-  --surface-2: #191715;
-  --surface-3: #201d1b;
-  --line: #282421;
-  --line-strong: #38332f;
-  --fg: #f9f8f7;
-  --fg-muted: #9e9690;
-  --fg-subtle: #6e6762;
+  --canvas: #09090b;
+  --surface-1: #0f0f12;
+  --surface-2: #18181b;
+  --surface-3: #222227;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
   --accent: #0957fd;
-  --accent-hover: #1e64fe;
+  --accent-hover: #2563eb;
   --accent-fg: #ffffff;
-  --accent-text: #6590ff;
+  --accent-text: #38bdf8;
   --accent-tint: #0e1a31;
-  --pos: #3fb968;
-  --neg: #e06154;
-  --radius-control: 4px;
-  --radius-surface: 8px;
+  --radius-control: 6px;
+  --radius-surface: 12px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --poster-shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
-    0 28px 72px -24px rgba(0, 0, 0, 0.85);
 }
 
 [data-theme="light"] {
-  --canvas: #f7f5f3;
+  --canvas: #f4f4f5;
   --surface-1: #ffffff;
-  --surface-2: #f7f5f3;
-  --surface-3: #efecea;
-  --line: #e8e4e1;
-  --line-strong: #d7d1cc;
-  --fg: #110f0d;
-  --fg-muted: #6d6661;
-  --fg-subtle: #968e88;
+  --surface-2: #fafafa;
+  --surface-3: #f0f0f2;
+  --line: rgba(9, 9, 11, 0.09);
+  --line-strong: rgba(9, 9, 11, 0.18);
+  --fg: #09090b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
   --accent: #0957fd;
   --accent-hover: #0e4ada;
   --accent-fg: #ffffff;
-  --accent-text: #104dfd;
+  --accent-text: #0957fd;
   --accent-tint: #e7f0ff;
-  --pos: #1e7e42;
-  --neg: #c43d30;
-  --radius-control: 4px;
-  --radius-surface: 8px;
+  --radius-control: 6px;
+  --radius-surface: 12px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --poster-shadow: 0 1px 3px rgba(17, 15, 13, 0.06),
-    0 24px 60px -22px rgba(17, 15, 13, 0.14);
 }
 
 @theme inline {
   --color-background: var(--canvas);
   --color-foreground: var(--fg);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
 }
 
 html,
 body {
   background-color: var(--canvas);
   color: var(--fg);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
-    sans-serif;
-  transition: background-color 240ms var(--ease-out),
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Inter",
+    system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms var(--ease-out),
     color 240ms var(--ease-out);
   overflow-x: clip;
 }
 
 .font-tabular {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Inter",
+    system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 .font-display {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Inter",
+    system-ui, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.042em;
-  line-height: 0.94;
+  letter-spacing: -0.044em;
+  line-height: 0.96;
 }
 
-/* litt motion: text swaps by leaving up and arriving calmly in place */
 @keyframes textArrive {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -105,11 +98,11 @@ body {
 }
 
 .anim-arrive {
-  animation: textArrive 380ms var(--ease-out) both;
+  animation: textArrive 360ms var(--ease-out) both;
 }
 
 .anim-arrive-delay {
-  animation: textArrive 440ms var(--ease-out) 80ms both;
+  animation: textArrive 420ms var(--ease-out) 70ms both;
 }
 
 .anim-reel-fill {
