@@ -795,10 +795,10 @@ export function drawLittField(
       labelHex: string;
     }> = [
       { stops: [[59, 130, 246], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // #1 Electric Cobalt
-      { stops: [[63, 63, 70], [24, 24, 27], [9, 9, 11]], labelHex: "#09090B" }, // #2 Carbon Ink
-      { stops: [[113, 113, 122], [82, 82, 91], [63, 63, 70]], labelHex: "#3F3F46" }, // #3 Slate Zinc
-      { stops: [[161, 161, 170], [113, 113, 122], [82, 82, 91]], labelHex: "#52525B" }, // #4 Cool Graphite
-      { stops: [[212, 212, 216], [161, 161, 170], [113, 113, 122]], labelHex: "#71717A" }, // #5 Mist Zinc
+      { stops: [[255, 132, 86], [249, 91, 41], [232, 65, 24]], labelHex: "#EA4C1D" }, // #2 International Orange
+      { stops: [[254, 240, 138], [250, 204, 21], [234, 179, 8]], labelHex: "#CA8A04" }, // #3 Bauhaus Yellow
+      { stops: [[125, 211, 252], [14, 165, 233], [2, 132, 199]], labelHex: "#0284C7" }, // #4 Sky Ice
+      { stops: [[82, 82, 91], [39, 39, 42], [9, 9, 11]], labelHex: "#18181B" }, // #5 Carbon Ink
     ];
 
     const hRow =
@@ -859,14 +859,14 @@ export function drawLittField(
       const totalShare = langs.reduce((s, l) => s + l.share, 0) || 1;
       const barEnter = easeOutCubic((enterSec - 0.24) / 0.5);
       let bx = rect.x;
-      const langColors = ["#0957FD", "#18181B", "#A1A1AA"];
+      const langColors = ["#0957FD", "#F5B700", "#F04E23"];
 
       langs.forEach((lang, idx) => {
         const segW = Math.max(
           10,
           (rect.w - segGap * (langs.length - 1)) * (lang.share / totalShare) * barEnter
         );
-        ctx.fillStyle = langColors[idx] ?? "#71717A";
+        ctx.fillStyle = langColors[idx] ?? "#18181B";
         ctx.beginPath();
         ctx.roundRect(bx, barY, segW, barH, 4);
         ctx.fill();

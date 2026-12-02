@@ -512,10 +512,10 @@ function buildHtml(data) {
 
         const repoPals = [
           { stops: [[59,130,246],[9,87,253],[6,56,178]], hex: "#0957FD" },
-          { stops: [[63,63,70],[24,24,27],[9,9,11]], hex: "#09090B" },
-          { stops: [[113,113,122],[82,82,91],[63,63,70]], hex: "#3F3F46" },
-          { stops: [[161,161,170],[113,113,122],[82,82,91]], hex: "#52525B" },
-          { stops: [[212,212,216],[161,161,170],[113,113,122]], hex: "#71717A" }
+          { stops: [[255,132,86],[249,91,41],[232,65,24]], hex: "#EA4C1D" },
+          { stops: [[254,240,138],[250,204,21],[234,179,8]], hex: "#CA8A04" },
+          { stops: [[125,211,252],[14,165,233],[2,132,199]], hex: "#0284C7" },
+          { stops: [[82,82,91],[39,39,42],[9,9,11]], hex: "#18181B" }
         ];
         const hRow = ptr && ptr.y >= startY - labelHead && ptr.y <= startY + totalH ? Math.max(0, Math.min(repos.length - 1, Math.floor((ptr.y - startY + rowGap * 0.5) / (rowTileH + rowGap)))) : -1;
 
@@ -536,13 +536,13 @@ function buildHtml(data) {
         if (langs.length) {
           const barY = rect.y + rect.h - 30, barH = 8, segGap = 4, tot = langs.reduce((s, l) => s + l.share, 0) || 1;
           const bEn = easeOut((enterSec - 0.24) / 0.5); let bx = rect.x;
-          const lCols = ["#0957FD", "#18181B", "#A1A1AA"];
+          const lCols = ["#0957FD", "#F5B700", "#F04E23"];
           langs.forEach((l, idx) => {
             const segW = Math.max(10, (rect.w - segGap * (langs.length - 1)) * (l.share / tot) * bEn);
-            ctx.fillStyle = lCols[idx] || "#71717A";
+            ctx.fillStyle = lCols[idx] || "#18181B";
             ctx.beginPath(); ctx.roundRect(bx, barY, segW, barH, 4); ctx.fill(); bx += segW + segGap;
           });
-          drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#71717A", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
+          drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#18181B", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
         }
       } else if (kind === "hours") {
         // HORIZONTAL 24-HOUR TIMELINE TRACK CARDS
