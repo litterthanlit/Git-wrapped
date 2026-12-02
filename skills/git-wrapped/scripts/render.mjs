@@ -503,46 +503,66 @@ function buildHtml(data) {
         }
       } else if (kind === "repos") {
         const repos = DATA.topRepos.slice(0, 5), maxC = Math.max(1, repos[0]?.commits || 1);
-        const langs = (DATA.languages || []).slice(0, 3), langAreaH = langs.length ? 42 : 0;
-        const availH = Math.max(130, rect.h - langAreaH), labelHead = 18;
-        const rowGap = Math.max(22, Math.min(28, Math.round(availH * 0.088)));
-        const rowTileH = Math.max(14, Math.min(30, Math.floor((availH - labelHead - (repos.length - 1) * rowGap) / Math.max(1, repos.length))));
-        const totalH = labelHead + repos.length * rowTileH + (repos.length - 1) * rowGap;
-        const startY = rect.y + Math.max(labelHead, (availH - totalH) * 0.5 + labelHead);
+        const langs = (DATA.languages || []).slice(0, 3), langAreaH = langs.length ? 46 : 0;
+        const availH = Math.max(130, rect.h - langAreaH), labelH = Math.max(13, Math.min(16, Math.round(availH * 0.075))), subRows = 2;
+        const microGap = Math.max(2, Math.min(3.5, rect.w / 145));
+        const rowSpacer = Math.max(7, Math.min(14, Math.round(availH * 0.048)));
+        const maxStripH = Math.floor((availH - repos.length * labelH - Math.max(0, repos.length - 1) * rowSpacer) / Math.max(1, repos.length));
+        const cellSize = Math.max(6, Math.min(12.5, (maxStripH - microGap * (subRows - 1)) / subRows));
+        const stripH = cellSize * subRows + microGap * (subRows - 1);
+        const microCols = Math.max(16, Math.floor((rect.w + microGap) / (cellSize + microGap)));
+        const gridW = microCols * cellSize + (microCols - 1) * microGap;
+        const gridX = rect.x + (rect.w - gridW) * 0.5;
+        const cellR = Math.max(1.8, Math.min(3, cellSize * 0.24));
+        const unitH = labelH + stripH;
+        const totalH = repos.length * unitH + Math.max(0, repos.length - 1) * rowSpacer;
+        const startY = rect.y + Math.max(0, (availH - totalH) * 0.5);
 
         const repoPals = [
-          { stops: [[59,130,246],[9,87,253],[6,56,178]], hex: "#0957FD" },
-          { stops: [[255,132,86],[249,91,41],[232,65,24]], hex: "#EA4C1D" },
-          { stops: [[254,240,138],[250,204,21],[234,179,8]], hex: "#CA8A04" },
-          { stops: [[125,211,252],[14,165,233],[2,132,199]], hex: "#0284C7" },
-          { stops: [[82,82,91],[39,39,42],[9,9,11]], hex: "#18181B" }
+          { rgb: [9,87,253], hex: "#0957FD" },
+          { rgb: [240,78,35], hex: "#E0441B" },
+          { rgb: [234,179,8], hex: "#B87500" },
+          { rgb: [14,165,233], hex: "#0284C7" },
+          { rgb: [24,24,27], hex: "#18181B" }
         ];
-        const hRow = ptr && ptr.y >= startY - labelHead && ptr.y <= startY + totalH ? Math.max(0, Math.min(repos.length - 1, Math.floor((ptr.y - startY + rowGap * 0.5) / (rowTileH + rowGap)))) : -1;
+        const hRow = ptr && ptr.y >= startY && ptr.y <= startY + totalH ? Math.max(0, Math.min(repos.length - 1, Math.floor((ptr.y - startY) / (unitH + rowSpacer)))) : -1;
 
         ctx.font = \`600 12px \${SANS}\`;
         for (let i = 0; i < repos.length; i++) {
-          const rp = repos[i], pal = repoPals[i] || repoPals[4], isH = i === hRow, y = startY + i * (rowTileH + rowGap);
-          const cntCols = Math.max(2, Math.round((rp.commits / maxC) * cols));
+          const rp = repos[i], pal = repoPals[i] || repoPals[4], isH = i === hRow;
+          const blockTop = startY + i * (unitH + rowSpacer), gridY = blockTop + labelH;
+          const filledCols = Math.max(2, Math.round((rp.commits / maxC) * microCols));
           if (isH) hovText = \`\${rp.name} · \${fmtNum(rp.commits)} commits (\${fmtPct(rp.share)})\`;
-          ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillStyle = i === 0 || isH ? surf.fg : surf.muted; ctx.fillText(rp.name, rect.x, y - 5);
-          ctx.textAlign = "right"; ctx.fillStyle = pal.hex; ctx.fillText(\`\${fmtNum(rp.commits)} · \${fmtPct(rp.share)}\`, rect.x + rect.w, y - 5);
+          ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillStyle = i === 0 || isH ? surf.fg : surf.muted; ctx.fillText(rp.name, gridX, gridY - 4);
+          ctx.textAlign = "right"; ctx.fillStyle = pal.hex; ctx.fillText(\`\${fmtNum(rp.commits)} · \${fmtPct(rp.share)}\`, gridX + gridW, gridY - 4);
 
-          for (let col = 0; col < cntCols; col++) {
-            const x = rect.x + col * (tileW + gap), en = easeOut((enterSec - (i * 0.055 + col * 0.025)) / 0.44);
-            const u = Math.max(0.1, Math.min(1, 0.25 + ((col + 1) / cntCols) * 0.65 + Math.sin(col * 0.65 - t * (1.7 - i * 0.14) + i) * 0.16 + (isH ? 0.22 : 0)));
-            drawBlock(ctx, x, y, tileW, rowTileH, r, en, multiStop(pal.stops, u));
+          for (let col = 0; col < microCols; col++) {
+            const x = gridX + col * (cellSize + microGap), isFilled = col < filledCols;
+            for (let sr = 0; sr < subRows; sr++) {
+              const y = gridY + sr * (cellSize + microGap);
+              const en = easeOut((enterSec - (i * 0.05 + col * 0.009 + sr * 0.015)) / 0.36);
+              if (en <= 0.02) continue;
+              if (!isFilled) { drawBlock(ctx, x, y, cellSize, cellSize, cellR, en, "rgba(9,9,11,0.045)"); continue; }
+              const rawSeed = Math.sin(i * 91.7 + col * 17.31 + sr * 43.17) * 43758.5453;
+              const seed = rawSeed - Math.floor(rawSeed);
+              const wave = Math.sin(col * 0.38 - t * 1.45 + sr * 1.9 + i * 1.1) * 0.14;
+              const edgeBias = 0.72 + 0.28 * (1 - col / Math.max(1, filledCols));
+              const alpha = Math.max(0.22, Math.min(1, (0.28 + seed * 0.68) * edgeBias + wave + (isH ? 0.18 : 0)));
+              const [cr, cg, cb] = pal.rgb;
+              drawBlock(ctx, x, y, cellSize, cellSize, cellR, en, \`rgba(\${cr},\${cg},\${cb},\${alpha.toFixed(2)})\`);
+            }
           }
         }
         if (langs.length) {
-          const barY = rect.y + rect.h - 30, barH = 8, segGap = 4, tot = langs.reduce((s, l) => s + l.share, 0) || 1;
-          const bEn = easeOut((enterSec - 0.24) / 0.5); let bx = rect.x;
-          const lCols = ["#0957FD", "#F5B700", "#F04E23"];
+          const barY = rect.y + rect.h - 28, barH = 6, segGap = 4, tot = langs.reduce((s, l) => s + l.share, 0) || 1;
+          const bEn = easeOut((enterSec - 0.24) / 0.5); let bx = gridX;
+          const lCols = ["#0957FD", "#EAB308", "#F04E23"];
           langs.forEach((l, idx) => {
-            const segW = Math.max(10, (rect.w - segGap * (langs.length - 1)) * (l.share / tot) * bEn);
+            const segW = Math.max(10, (gridW - segGap * (langs.length - 1)) * (l.share / tot) * bEn);
             ctx.fillStyle = lCols[idx] || "#18181B";
-            ctx.beginPath(); ctx.roundRect(bx, barY, segW, barH, 4); ctx.fill(); bx += segW + segGap;
+            ctx.beginPath(); ctx.roundRect(bx, barY, segW, barH, 3); ctx.fill(); bx += segW + segGap;
           });
-          drawLegend(ctx, rect.x, barY + 21, langs.map((l, idx) => ({ color: lCols[idx] || "#18181B", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
+          drawLegend(ctx, gridX, barY + 19, langs.map((l, idx) => ({ color: lCols[idx] || "#18181B", label: \`\${l.name} \${fmtPct(l.share)}\` })), surf.muted);
         }
       } else if (kind === "hours") {
         // HORIZONTAL 24-HOUR TIMELINE TRACK CARDS

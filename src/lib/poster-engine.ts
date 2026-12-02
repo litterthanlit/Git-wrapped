@@ -767,48 +767,50 @@ export function drawLittField(
       ctx.font = `600 ${fontSize.toFixed(1)}px ${sansFont}`;
     }
   } else if (kind === "repos") {
-    // Crisp Vercel White Gallery: Cobalt, Electric Violet, Sky Cyan, Hot Coral, Ink Zinc (ZERO green, ZERO brown!)
+    // Crisp Vercel White Gallery: 2-row micro-square matrices per repo with pure single-hue Swiss colors + variable opacity
     const repos = data.topRepos.slice(0, 5);
     const maxC = Math.max(1, repos[0]?.commits || 1);
     const langs = data.languages.slice(0, 3);
     const hasLangs = langs.length > 0;
-    const langAreaH = hasLangs ? 42 : 0;
+    const langAreaH = hasLangs ? 46 : 0;
     const availH = Math.max(130, rect.h - langAreaH);
+    const labelH = Math.max(13, Math.min(16, Math.round(availH * 0.075)));
+    const subRows = 2;
+    const microGap = Math.max(2, Math.min(3.5, rect.w / 145));
+    const rowSpacer = Math.max(7, Math.min(14, Math.round(availH * 0.048)));
 
-    const labelHead = 18;
-    const rowBlockGap = Math.max(22, Math.min(28, Math.round(availH * 0.088)));
-    const rowTileH = Math.max(
-      14,
-      Math.min(
-        30,
-        Math.floor(
-          (availH - labelHead - (repos.length - 1) * rowBlockGap) /
-            Math.max(1, repos.length)
-        )
-      )
+    // True 1:1 micro-squares sized cleanly to fit 5 repo matrices + labels with zero overlap on mobile
+    const maxStripH = Math.floor(
+      (availH - repos.length * labelH - Math.max(0, repos.length - 1) * rowSpacer) /
+        Math.max(1, repos.length)
     );
-    const totalH = labelHead + repos.length * rowTileH + (repos.length - 1) * rowBlockGap;
-    const startY = rect.y + Math.max(labelHead, (availH - totalH) * 0.5 + labelHead);
+    const cellSize = Math.max(
+      6,
+      Math.min(12.5, (maxStripH - microGap * (subRows - 1)) / subRows)
+    );
+    const stripH = cellSize * subRows + microGap * (subRows - 1);
+    const microCols = Math.max(16, Math.floor((rect.w + microGap) / (cellSize + microGap)));
+    const gridW = microCols * cellSize + (microCols - 1) * microGap;
+    const gridX = rect.x + (rect.w - gridW) * 0.5;
+    const cellRadius = Math.max(1.8, Math.min(3, cellSize * 0.24));
 
-    const repoPalettes: Array<{
-      stops: Array<[number, number, number]>;
-      labelHex: string;
-    }> = [
-      { stops: [[59, 130, 246], [9, 87, 253], [6, 56, 178]], labelHex: "#0957FD" }, // #1 Electric Cobalt
-      { stops: [[255, 132, 86], [249, 91, 41], [232, 65, 24]], labelHex: "#EA4C1D" }, // #2 International Orange
-      { stops: [[254, 240, 138], [250, 204, 21], [234, 179, 8]], labelHex: "#CA8A04" }, // #3 Bauhaus Yellow
-      { stops: [[125, 211, 252], [14, 165, 233], [2, 132, 199]], labelHex: "#0284C7" }, // #4 Sky Ice
-      { stops: [[82, 82, 91], [39, 39, 42], [9, 9, 11]], labelHex: "#18181B" }, // #5 Carbon Ink
+    const unitH = labelH + stripH;
+    const totalH = repos.length * unitH + Math.max(0, repos.length - 1) * rowSpacer;
+    const startY = rect.y + Math.max(0, (availH - totalH) * 0.5);
+
+    const repoColors: Array<{ rgb: [number, number, number]; labelHex: string }> = [
+      { rgb: [9, 87, 253], labelHex: "#0957FD" }, // #1 Electric Cobalt
+      { rgb: [240, 78, 35], labelHex: "#E0441B" }, // #2 International Orange
+      { rgb: [234, 179, 8], labelHex: "#B87500" }, // #3 Bauhaus Yellow
+      { rgb: [14, 165, 233], labelHex: "#0284C7" }, // #4 Sky Ice
+      { rgb: [24, 24, 27], labelHex: "#18181B" }, // #5 Carbon Ink
     ];
 
     const hRow =
-      pointer && pointer.y >= startY - labelHead && pointer.y <= startY + totalH
+      pointer && pointer.y >= startY && pointer.y <= startY + totalH
         ? Math.max(
             0,
-            Math.min(
-              repos.length - 1,
-              Math.floor((pointer.y - startY + rowBlockGap * 0.5) / (rowTileH + rowBlockGap))
-            )
+            Math.min(repos.length - 1, Math.floor((pointer.y - startY) / (unitH + rowSpacer)))
           )
         : -1;
 
@@ -816,11 +818,12 @@ export function drawLittField(
 
     for (let i = 0; i < repos.length; i++) {
       const repo = repos[i];
-      const pal = repoPalettes[i] ?? repoPalettes[4];
+      const pal = repoColors[i] ?? repoColors[4];
       const isTop = i === 0;
       const isHov = i === hRow;
-      const y = startY + i * (rowTileH + rowBlockGap);
-      const countCols = Math.max(2, Math.round((repo.commits / maxC) * cols));
+      const blockTop = startY + i * (unitH + rowSpacer);
+      const gridY = blockTop + labelH;
+      const filledCols = Math.max(2, Math.round((repo.commits / maxC) * microCols));
 
       if (isHov) {
         hoverReadout = `${repo.name} · ${formatNumber(repo.commits)} commits (${formatPercent(
@@ -831,54 +834,91 @@ export function drawLittField(
       ctx.textAlign = "left";
       ctx.textBaseline = "bottom";
       ctx.fillStyle = isTop || isHov ? surf.fg : surf.muted;
-      ctx.fillText(repo.name, rect.x, y - 5);
+      ctx.fillText(repo.name, gridX, gridY - 4);
 
       ctx.textAlign = "right";
       ctx.fillStyle = pal.labelHex;
       ctx.fillText(
         `${formatNumber(repo.commits)} · ${formatPercent(repo.share)}`,
-        rect.x + rect.w,
-        y - 5
+        gridX + gridW,
+        gridY - 4
       );
 
-      for (let col = 0; col < countCols; col++) {
-        const x = rect.x + col * (tileW + gap);
-        const enter = easeOutCubic((enterSec - (i * 0.055 + col * 0.025)) / 0.44);
-        const flow = Math.sin(col * 0.65 - t * (1.7 - i * 0.14) + i) * 0.16;
-        const prog = (col + 1) / Math.max(1, countCols);
-        const u = Math.max(0.1, Math.min(1, 0.25 + prog * 0.65 + flow + (isHov ? 0.22 : 0)));
-        const bg = multiStopRgb(pal.stops, u);
-        drawBlock(ctx, x, y, tileW, rowTileH, r, enter, bg);
+      for (let col = 0; col < microCols; col++) {
+        const x = gridX + col * (cellSize + microGap);
+        const isFilled = col < filledCols;
+        for (let sr = 0; sr < subRows; sr++) {
+          const y = gridY + sr * (cellSize + microGap);
+          const enter = easeOutCubic(
+            (enterSec - (i * 0.05 + col * 0.009 + sr * 0.015)) / 0.36
+          );
+          if (enter <= 0.02) continue;
+
+          if (!isFilled) {
+            drawBlock(
+              ctx,
+              x,
+              y,
+              cellSize,
+              cellSize,
+              cellRadius,
+              enter,
+              "rgba(9, 9, 11, 0.045)"
+            );
+            continue;
+          }
+
+          // Deterministic tactile micro-cell density + subtle wave -> crisp variable opacity
+          const rawSeed = Math.sin(i * 91.7 + col * 17.31 + sr * 43.17) * 43758.5453;
+          const seed = rawSeed - Math.floor(rawSeed);
+          const wave = Math.sin(col * 0.38 - t * 1.45 + sr * 1.9 + i * 1.1) * 0.14;
+          const edgeBias = 0.72 + 0.28 * (1 - col / Math.max(1, filledCols));
+          const alpha = Math.max(
+            0.22,
+            Math.min(1, (0.28 + seed * 0.68) * edgeBias + wave + (isHov ? 0.18 : 0))
+          );
+          const [cr, cg, cb] = pal.rgb;
+          drawBlock(
+            ctx,
+            x,
+            y,
+            cellSize,
+            cellSize,
+            cellRadius,
+            enter,
+            `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(2)})`
+          );
+        }
       }
     }
 
     if (hasLangs) {
-      const barY = rect.y + rect.h - 30;
-      const barH = 8;
+      const barY = rect.y + rect.h - 28;
+      const barH = 6;
       const segGap = 4;
       const totalShare = langs.reduce((s, l) => s + l.share, 0) || 1;
       const barEnter = easeOutCubic((enterSec - 0.24) / 0.5);
-      let bx = rect.x;
-      const langColors = ["#0957FD", "#F5B700", "#F04E23"];
+      let bx = gridX;
+      const langColors = ["#0957FD", "#EAB308", "#F04E23"];
 
       langs.forEach((lang, idx) => {
         const segW = Math.max(
           10,
-          (rect.w - segGap * (langs.length - 1)) * (lang.share / totalShare) * barEnter
+          (gridW - segGap * (langs.length - 1)) * (lang.share / totalShare) * barEnter
         );
         ctx.fillStyle = langColors[idx] ?? "#18181B";
         ctx.beginPath();
-        ctx.roundRect(bx, barY, segW, barH, 4);
+        ctx.roundRect(bx, barY, segW, barH, 3);
         ctx.fill();
         bx += segW + segGap;
       });
 
       drawLegendSwatches(
         ctx,
-        rect.x,
-        barY + 21,
+        gridX,
+        barY + 19,
         langs.map((l, idx) => ({
-          color: langColors[idx] ?? "#71717A",
+          color: langColors[idx] ?? "#18181B",
           label: `${l.name} ${formatPercent(l.share)}`,
         })),
         surf.muted,
